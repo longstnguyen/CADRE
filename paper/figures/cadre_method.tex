@@ -1,0 +1,250 @@
+% Hand-authored method schematic: one left-to-right flow.
+% Example strings: first mined FiQA triple; a seed-0 Swahili anchor passage.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  txt/.style={anchor=west, inner sep=0pt, text=inkprimary},
+  sub/.style={anchor=west, inner sep=0pt, text=inksecondary, font=\scriptsize},
+  tokbox/.style={draw=inkmuted, line width=0.3pt, fill=white, rounded corners=0.8pt,
+                 minimum height=3.2mm, inner xsep=1.4pt, inner ysep=0pt, anchor=west,
+                 font=\scriptsize},
+  ar/.style={-{Latex[length=1.5mm]}, line width=0.5pt},
+  emb/.style={circle, inner sep=0pt, minimum size=1.3mm},
+  vec/.style={line width=0.9pt, -{Latex[length=1.4mm]}},
+  mv/.style={-{Latex[length=1.2mm]}, line width=0.45pt},
+  tip/.style={font=\scriptsize, fill=white, inner sep=0.7pt},
+  hdr/.style={anchor=west, font=\scriptsize\bfseries, text=inkmuted},
+  sym/.style={txt, text height=6.5pt, text depth=4.4pt},
+  ex/.style={sub, anchor=west, text height=1.5ex, text depth=0.45ex},
+]
+
+% =============== row 1 : labeled English update
+\node[txt, font=\footnotesize\bfseries, text=seriesone] at (0,0) {Labeled English source};
+\node[tokbox, draw=seriesone] (q) at (0,-4.5mm) {$q$};
+\node[ex] (qtext) at ([xshift=1.2mm]q.east) {``business expense on a business trip?''};
+\node[tokbox, draw=seriesone] (dp) at (0,-9mm) {$d^{+}$};
+\node[ex] (dptext) at ([xshift=1.2mm]dp.east) {``IRS Guidance\ldots may be deductible''};
+\node[tokbox, draw=inkmuted] (dn) at (0,-13.5mm) {$d^{-}$};
+\node[ex] (dntext) at ([xshift=1.2mm]dn.east) {``Food is almost never a valid expense''};
+\node[sub, text=inkmuted] at (0,-17.6mm) {$14{,}166$ triples, negatives pre-mined};
+
+\newcommand{\stack}[3]{%
+  \foreach \i in {0,1,2,3,4,5}{
+    \fill[#3, opacity=0.15] (#1, #2 - \i*1.9mm) rectangle ++(14mm, 1.5mm);
+    \draw[#3, line width=0.3pt] (#1, #2 - \i*1.9mm) rectangle ++(14mm, 1.5mm);
+  }
+}
+\stack{45.5mm}{-3mm}{seriesone}
+\coordinate (studentstacktop) at (46.3mm,-1.5mm);
+\node[anchor=south, font=\footnotesize\bfseries, text=seriesone]
+  (studentlabel) at (52.5mm,-1.5mm) {Student $\theta$};
+\node[sub, anchor=north, align=center, text=inkmuted] at (52.5mm,-14mm)
+  {$12$ layers, $768$-d};
+
+% funnel the three inputs into the student
+\draw[line width=0.5pt, draw=seriesone] (37.5mm,-4.5mm) -- (41mm,-4.5mm) -- (41mm,-9mm);
+\draw[line width=0.5pt, draw=seriesone] (36.9mm,-9mm) -- (41mm,-9mm);
+\draw[line width=0.5pt, draw=inkmuted]  (38.95mm,-13.5mm) -- (41mm,-13.5mm) -- (41mm,-9mm);
+\draw[ar, draw=seriesone] (41mm,-9mm) -- (44.9mm,-9mm);
+
+% embeddings out of the student
+\draw[ar, draw=seriesone] (59.9mm,-9mm)
+  -- node[midway, sub, anchor=south, text=seriesone, yshift=0.6mm] {encode}
+  (72mm,-9mm);
+\node[sym, text=inkprimary] at (73mm,-5.5mm) {$\mathbf{e}_q$};
+\node[sym, text=inkprimary] at (73mm,-9.6mm) {$\mathbf{e}_{d^{+}}$};
+\node[sym, text=inkprimary] at (73mm,-13.7mm) {$\mathbf{e}_{d^{-}}$};
+\draw[line width=0.5pt, draw=inksecondary] (84.2mm,-5.5mm) -- (86.5mm,-5.5mm) -- (86.5mm,-9.6mm);
+\draw[line width=0.5pt, draw=seriesone]    (84.2mm,-9.6mm) -- (86.5mm,-9.6mm);
+\draw[line width=0.5pt, draw=inkmuted]     (84.2mm,-13.7mm) -- (86.5mm,-13.7mm) -- (86.5mm,-9.6mm);
+\draw[ar, draw=seriesone] (86.5mm,-9.6mm) -- (92.5mm,-9.6mm);
+
+% panel (a)
+\coordinate (A) at (94mm,-17.6mm);
+\draw[gridline, line width=0.35pt] (A) -- ++(0,16mm);
+\draw[gridline, line width=0.35pt] (A) -- ++(20mm,0);
+\draw[inkmuted, line width=0.35pt, densely dotted] (A) ++(14mm,0) arc (0:90:14mm);
+\draw[vec, draw=inksecondary] (A) -- ++(74:14mm);
+\node[emb, fill=inksecondary] at ($(A)+(74:14mm)$) {};
+\node[tip, text=inksecondary, anchor=south] at ($(A)+(74:15.2mm)$) {$\mathbf{e}_q$};
+\draw[vec, draw=seriesone] (A) -- ++(54:14mm);
+\node[emb, fill=seriesone] at ($(A)+(54:14mm)$) {};
+\node[tip, text=seriesone, anchor=south west] at ($(A)+(54:14.8mm)$) {$\mathbf{e}_{d^{+}}$};
+\draw[vec, draw=inkmuted] (A) -- ++(16:14mm);
+\node[emb, fill=inkmuted] at ($(A)+(16:14mm)$) {};
+\node[tip, text=inkmuted, anchor=west] at ($(A)+(16:14.8mm)$) {$\mathbf{e}_{d^{-}}$};
+\draw[mv, draw=seriesone] ($(A)+(46:10mm)$) arc (46:66:10mm);
+\node[tip, text=seriesone, yshift=-0.7mm] at ($(A)+(56:8mm)$) {pull};
+\draw[mv, draw=inkmuted] ($(A)+(26:10mm)$) arc (26:6:10mm);
+\node[tip, text=inkmuted, xshift=-0.8mm] at ($(A)+(14:7.5mm)$) {push};
+
+\draw[ar, draw=seriesone] (109mm,-10.1mm) -- (116.5mm,-10.1mm);
+\node[txt, anchor=west, text=inkprimary] at (118mm,-4.6mm) {$L_s(\theta)$\textcolor{inkmuted}{\tiny\ fits the new labels}};
+% the B x 2B score matrix, with the positive mask drawn rather than described
+
+\foreach \c in {0,...,9}{
+  \foreach \r in {0,...,4}{
+    \fill[surfacetint] (118mm+\c*1.9mm, -6.6mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+    \draw[inkmuted, line width=0.12pt] (118mm+\c*1.9mm, -6.6mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+  }
+}
+\foreach \r/\c in {0/0,1/1,2/2,3/3,4/4,1/4,3/7}{
+  \fill[seriesone, opacity=0.45] (118mm+\c*1.9mm, -6.6mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+  \draw[seriesone, line width=0.3pt] (118mm+\c*1.9mm, -6.6mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+}
+\draw[inksecondary, line width=0.5pt] (127.5mm,-6.4mm) -- (127.5mm,-13.8mm);
+\node[font=\tiny, text=inkmuted, anchor=north, inner sep=0pt] at (127.5mm,-14.3mm) {$B$ positives $\;\vert\;$ $B$ negatives};
+\node[font=\tiny, text=inkmuted, anchor=north, inner sep=0pt] at (127.5mm,-16.9mm)
+  {shaded $=$ relevant; batch $B$};
+
+% =============== row 2 : unlabeled retention
+\node[txt, font=\footnotesize\bfseries, text=seriestwo] at (0,-26mm) {Unlabeled anchor pool $A$};
+\node[tokbox, draw=seriestwo] (x) at (0,-30.5mm) {$x$};
+\node[ex] (xtext) at ([xshift=1.2mm]x.east) {``Kiswahili Lugha hii ina utajiri\ldots''};
+\node[sub, text=inkmuted] at (0,-34.6mm) {$1{,}000$ passages, sw/te/bn/yo};
+\node[sub, text=inkmuted] at (0,-37.4mm) {no query, no label, no target metric};
+\node[fit=(q)(qtext)(dp)(dptext)(dn)(dntext)(x)(xtext), inner sep=0pt]
+  (inputgroup) {};
+
+\stack{45.5mm}{-28mm}{inkmuted}
+\node[anchor=south, font=\footnotesize\bfseries, text=inksecondary] at (52.5mm,-26.9mm) {Frozen $\theta_0$};
+\node[sub, anchor=north, align=center, text=inkmuted]
+  (neverupdated) at (52.5mm,-38.8mm) {never updated};
+
+% x forks up to the student and down to the frozen copy
+\coordinate (fk) at (41.8mm,-30.5mm);
+\draw[line width=0.5pt, draw=seriestwo] (34.5mm,-30.5mm) -- (fk);
+\fill[seriestwo] (fk) circle (0.7pt);
+\draw[ar, draw=seriestwo] (fk) -- (44.9mm,-32mm);
+\draw[ar, draw=seriestwo] (fk) |- (44.9mm,-10.2mm);
+\node[sub, anchor=east, text=seriestwo] at (41.0mm,-29.1mm) {same $x$};
+
+\draw[ar, draw=seriestwo] (59.9mm,-33.5mm) -- (70.5mm,-33.5mm);
+\node[sym, text=inkprimary] at (71.5mm,-28.5mm) {$f^{d}_{\theta}(x)$};
+\node[sym, text=inkprimary] at (71.5mm,-33.5mm) {$f^{d}_{\theta_0}(x)$};
+% each embedding is one 768-d unit vector
+\fill[inksecondary, opacity=0.34] (78mm+0*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (78mm+0*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.16] (78mm+1*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (78mm+1*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.44] (78mm+2*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (78mm+2*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.22] (78mm+3*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (78mm+3*1.4mm, -5.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriesone, opacity=0.34] (78mm+0*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriesone, line width=0.15pt] (78mm+0*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriesone, opacity=0.16] (78mm+1*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriesone, line width=0.15pt] (78mm+1*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriesone, opacity=0.44] (78mm+2*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriesone, line width=0.15pt] (78mm+2*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriesone, opacity=0.22] (78mm+3*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriesone, line width=0.15pt] (78mm+3*1.4mm, -9.6mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inkmuted, opacity=0.34] (78mm+0*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inkmuted, line width=0.15pt] (78mm+0*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inkmuted, opacity=0.16] (78mm+1*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inkmuted, line width=0.15pt] (78mm+1*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inkmuted, opacity=0.44] (78mm+2*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inkmuted, line width=0.15pt] (78mm+2*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inkmuted, opacity=0.22] (78mm+3*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inkmuted, line width=0.15pt] (78mm+3*1.4mm, -13.7mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriestwo, opacity=0.34] (79.5mm+0*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriestwo, line width=0.15pt] (79.5mm+0*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriestwo, opacity=0.16] (79.5mm+1*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriestwo, line width=0.15pt] (79.5mm+1*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriestwo, opacity=0.44] (79.5mm+2*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriestwo, line width=0.15pt] (79.5mm+2*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[seriestwo, opacity=0.22] (79.5mm+3*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[seriestwo, line width=0.15pt] (79.5mm+3*1.4mm, -28.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.34] (79.5mm+0*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (79.5mm+0*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.16] (79.5mm+1*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (79.5mm+1*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.44] (79.5mm+2*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (79.5mm+2*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\fill[inksecondary, opacity=0.22] (79.5mm+3*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\draw[inksecondary, line width=0.15pt] (79.5mm+3*1.4mm, -33.5mm+0.8mm) rectangle ++(1.4mm,-1.6mm);
+\node[sub, anchor=north, text=inkmuted] (docrole) at (78.3mm,-36.8mm)
+  {$(\cdot)^{d}$: document role};
+\draw[line width=0.5pt, draw=seriestwo]    (85.7mm,-28.5mm) -- (87.5mm,-28.5mm) -- (87.5mm,-31mm);
+\draw[line width=0.5pt, draw=inksecondary] (85.7mm,-33.5mm) -- (87.5mm,-33.5mm) -- (87.5mm,-31mm);
+\draw[ar, draw=seriestwo] (87.5mm,-31mm) -- (92.5mm,-31mm);
+% student's own output also feeds the retention panel
+\draw[ar, draw=seriestwo] (59.9mm,-10.2mm) -- (66mm,-10.2mm) -- (66mm,-28.5mm) -- (70.5mm,-28.5mm);
+
+% panel (b)
+\coordinate (B) at (94mm,-39mm);
+\draw[gridline, line width=0.35pt] (B) -- ++(0,16mm);
+\draw[gridline, line width=0.35pt] (B) -- ++(20mm,0);
+\draw[inkmuted, line width=0.35pt, densely dotted] (B) ++(14mm,0) arc (0:90:14mm);
+\draw[vec, draw=inksecondary] (B) -- ++(76:14mm);
+\node[emb, fill=inksecondary] at ($(B)+(76:14mm)$) {};
+\node[tip, text=inksecondary, anchor=south] at ($(B)+(76:15.2mm)$) {$f^{d}_{\theta_0}(x)$};
+\draw[vec, draw=seriestwo] (B) -- ++(54:14mm);
+\node[emb, fill=seriestwo] at ($(B)+(54:14mm)$) {};
+\node[tip, text=seriestwo, anchor=south west] at ($(B)+(54:14.8mm)$) {$f^{d}_{\theta}(x)$};
+\draw[vec, draw=seriesone, densely dashed] (B) -- ++(18:14mm);
+\node[emb, fill=seriesone] at ($(B)+(18:14mm)$) {};
+\node[tip, text=seriesone, anchor=north, yshift=-1.4mm] at ($(B)+(18:14mm)$)
+  {no retention};
+\draw[seriestwo, line width=0.45pt] (B) ++(54:6.5mm) arc (54:76:6.5mm);
+\node[tip, text=seriestwo] at ($(B)+(65:8mm)$) {$\alpha$};
+\draw[mv, draw=seriestwo] ($(B)+(24:10.5mm)$) arc (24:48:10.5mm);
+\node[tip, text=seriestwo, yshift=-0.7mm] at ($(B)+(36:9mm)$) {retain};
+
+\draw[ar, draw=seriestwo] (109mm,-32.6mm) -- (116.5mm,-32.6mm);
+\node[txt, anchor=west, text=inkprimary] at (118mm,-27.1mm) {$L_{\mathrm{ret}}(\theta)$\textcolor{inkmuted}{\tiny\ keeps the old space}};
+% one scalar per anchor, no coupling between anchors: a B x 1 column
+\foreach \r/\o in {0/0.42,1/0.18,2/0.34,3/0.24,4/0.46}{
+  \fill[seriestwo, opacity=\o] (118mm, -29.1mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+  \draw[seriestwo, line width=0.3pt] (118mm, -29.1mm-\r*1.4mm) rectangle ++(1.9mm,-1.4mm);
+}
+\node[font=\tiny, text=inkmuted, anchor=west, align=left, inner xsep=0pt] at (121.2mm,-32.6mm)
+  {each cell $=1-\cos\alpha$\\[0.5mm] for one $x\sim A$, resampled};
+
+
+% =============== the combined objective, in its own column
+\node[draw=inksecondary, line width=0.5pt, rounded corners=1.5pt, fill=white,
+      anchor=north, minimum width=29mm, minimum height=8mm,
+      inner sep=2.4pt, align=center,
+      text=inkprimary]
+      (obj) at (163.25mm,-15mm) {$L=L_s+\lambda L_{\mathrm{ret}}$, $\lambda=8$\\[0pt]
+      \textcolor{inkmuted}{\tiny sets the operating point}};
+\draw[ar, draw=seriesone]  (138mm,-10.1mm) -- (obj.north west);
+\draw[ar, draw=seriestwo]  (141mm,-32.6mm) -- (obj.south west);
+
+% the loop: the loss is what actually drives training
+\coordinate (looptop) at (0,2.6mm);
+\draw[ar, draw=inksecondary, densely dashed]
+  (obj.north) -- (obj.north |- looptop)
+  -- (studentstacktop |- looptop) -- (studentstacktop);
+\node[sub, anchor=south, text=inksecondary, fill=white, inner sep=1pt] at (86mm,2.8mm)
+  {gradient step on $\theta$ only};
+
+% =============== the deliverable
+\draw[ar, draw=inksecondary] (obj.south) -- ++(0,-4mm);
+\node[draw=seriestwo, line width=0.5pt, rounded corners=1.5pt, fill=seriestwo!7,
+      anchor=north, minimum width=29mm, minimum height=8mm,
+      inner sep=2.6pt, align=center,
+      text=inkprimary]
+      at ($(obj.south)+(0,-4.2mm)$) {\textbf{adapted encoder} $\theta^{\star}$\\[0.5pt]
+      \scriptsize index as before; $\theta_0$ discarded};
+
+% =============== stage labels, centred on the visual object in each column
+\coordinate (stagebaseline) at (0,-44mm);
+\node[hdr, anchor=center] at (inputgroup.center |- stagebaseline) {1. INPUT};
+\node[hdr, anchor=center] at (studentlabel.center |- stagebaseline) {2. ENCODE};
+\node[hdr, anchor=center] at (docrole.center |- stagebaseline) {3. EMBEDDING};
+\node[hdr, anchor=center] at (104mm,-44mm) {4. WHAT THE LOSS DOES};
+\node[hdr, anchor=center] at (obj.center |- stagebaseline) {5. OBJECTIVE AND RESULT};
+
+% =============== colour key
+\draw[gridline, line width=0.4pt] (0,-46.2mm) -- (178mm,-46.2mm);
+\node[anchor=center, inner sep=0pt, font=\scriptsize, text=inkmuted]
+  at (29.6667mm,-48.4mm)
+  {\raisebox{-0.25mm}{\textcolor{seriesone}{\rule{3mm}{1.4mm}}}\hspace{1mm}English update, and full fine-tuning elsewhere};
+\node[anchor=center, inner sep=0pt, font=\scriptsize, text=inkmuted]
+  at (89mm,-48.4mm)
+  {\raisebox{-0.25mm}{\textcolor{seriestwo}{\rule{3mm}{1.4mm}}}\hspace{1mm}CADRE retention};
+\node[anchor=center, inner sep=0pt, font=\scriptsize, text=inkmuted]
+  at (148.3333mm,-48.4mm)
+  {\raisebox{-0.25mm}{\textcolor{inksecondary}{\rule{3mm}{1.4mm}}}\hspace{1mm}neutral / reference / negative};
+\end{tikzpicture}

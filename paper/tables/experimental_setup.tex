@@ -1,0 +1,21 @@
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Scope} & \textbf{Configuration} & \textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+Common & optimization & optimizer / weight decay & AdamW / 0.01 \\
+Common & optimization & learning rate / batch size & $10^{-6}$ / 32 \\
+Common & source loss & temperature / candidates & 0.02 / $2B$ \\
+Common & encoding & maximum length / pooling & 192 / mean + $\ell_2$ norm \\
+Common & schedule & warmup / horizon / report & 10\% / 4 epochs / epoch 1 \\
+Common & evaluation & seeds / bootstrap draws & $\{0,1,2\}$ / 20,000 \\
+\midrule
+CADRE & retention & $\lambda$ / role & 8 / document \\
+CADRE & anchors & pool / samples per step & 1,000 / 32 \\
+WiSE-FT~\cite{wortsman2022wiseft} & interpolation & fine-tuned coefficient $\alpha$ & 0.5 \\
+L2-SP~\cite{li2018l2sp} & parameter retention & coefficient & 1 \\
+LoRA-64~\cite{hu2022lora} & Q/V adapters & rank / scale / dropout & 64 / 128 / 0.05 \\
+Freeze-10 & partial update & frozen modules & embeddings + layers 1--10 \\
+Multilingual KD~\cite{reimers2020mkd} & distillation & coefficient / text & 1 / FLORES parallel \\
+LANCER~\cite{huang2024lancer} & language erasure & coefficient / concept batch & 1 / 256 \\
+\bottomrule
+\end{tabular}

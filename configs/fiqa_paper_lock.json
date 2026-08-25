@@ -1,0 +1,38 @@
+{
+  "lock_version": "2026-08-10",
+  "paper_lock": "PROTOCOL.md",
+  "backbone": "intfloat/multilingual-e5-base",
+  "model_revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+  "triples": "data/fiqa_train_hardneg_ids.json",
+  "triples_payload_sha256": "94f6b57bc573e590a9da5996c3317c347a5c8aa3110c13483b8928398c1b043d",
+  "n_triples": 14166,
+  "learning_rate": 1e-6,
+  "report_epoch": 1,
+  "seed0_trajectory_epochs": 4,
+  "batch_size": 32,
+  "temperature": 0.02,
+  "warmup_fraction": 0.1,
+  "max_length": 192,
+  "seeds": [0, 1, 2],
+  "mrtgt": {
+    "display_name": "CADRE",
+    "artifact_alias": "mrtgt",
+    "weight": 8.0,
+    "anchor_cap": 1000,
+    "anchor_languages": ["sw", "te", "bn", "yo"],
+    "role": "document"
+  },
+  "matched_methods": [
+    "pretrained",
+    "full-finetune",
+    "CADRE",
+    "WiSE-FT",
+    "L2-SP",
+    "LoRA",
+    "partial-freeze"
+  ],
+  "additional_auxiliary_data_methods": ["multilingual-KD", "LANCER"],
+  "separate_oracle_or_related": ["CLEAR", "ICLR-JSD-InfoNCE", "DCL"],
+  "primary_source_metric": "nDCG@10",
+  "primary_targets": ["MIRACL-4", "LAReQA-11", "MrTyDi-sw-te-bn"]
+}

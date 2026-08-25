@@ -1,0 +1,4 @@
+The source code in this repository is released under the MIT License.
+
+The bundled ACM LaTeX class and bibliography style under `paper/` retain their
+upstream licensing terms. See `paper/LICENSE`.

@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# Generated experiment state (the small audited snapshot under results/ is tracked).
+artifacts/
+outputs/
+checkpoints/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.log
+
+# Machine-local files and credentials.
+*.text
+ssh*
+rtx*
+.sync_askpass.sh
+.DS_Store
+
+# LaTeX build products. The reviewed PDF is intentionally tracked.
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out

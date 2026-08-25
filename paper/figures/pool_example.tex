@@ -1,0 +1,54 @@
+% Hand-authored schematic; measured values appear in the caption.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  chip/.style={draw=inkmuted, line width=0.4pt, rounded corners=1.2pt,
+               minimum height=4.0mm, minimum width=5.6mm, inner sep=1pt,
+               anchor=west, text=inkprimary},
+  same/.style={chip, fill=surfacetint},
+  other/.style={chip, fill=white},
+  rel/.style={chip, fill=seriesone!18, draw=seriesone},
+  relother/.style={chip, fill=seriesthree!20, draw=seriesthree},
+  swatch/.style={chip, minimum width=3.2mm, minimum height=3.2mm},
+  note/.style={anchor=west, text=inksecondary, inner sep=1pt},
+  lab/.style={anchor=east, text=inksecondary},
+]
+\def\dx{6.4mm}
+
+% legend, two rows of two
+\node[rel,swatch]      at (0mm,6.6mm) {};
+\node[note]          at (3.4mm,6.6mm) {relevant, query lang.};
+\node[relother,swatch] at (30mm,6.6mm) {};
+\node[note]          at (33.4mm,6.6mm) {relevant, other lang.};
+\node[same,swatch]     at (0mm,2.6mm) {};
+\node[note]          at (3.4mm,2.6mm) {other, query lang.};
+\node[other,swatch]    at (30mm,2.6mm) {};
+\node[note]          at (33.4mm,2.6mm) {other, other lang.};
+
+% ranked rows
+\node[lab] at (-1.2mm,-4mm) {before};
+\node[rel]      at (0*\dx,-4mm) {es};
+\node[same]     at (1*\dx,-4mm) {es};
+\node[same]     at (2*\dx,-4mm) {es};
+\node[other]    at (3*\dx,-4mm) {de};
+\node[relother] at (4*\dx,-4mm) {en};
+\node[relother] at (5*\dx,-4mm) {ar};
+\node[relother] at (6*\dx,-4mm) {zh};
+
+\node[lab] at (-1.2mm,-11mm) {after};
+\node[same]     at (0*\dx,-11mm) {es};
+\node[relother] at (1*\dx,-11mm) {en};
+\node[relother] at (2*\dx,-11mm) {ar};
+\node[relother] at (3*\dx,-11mm) {zh};
+\node[rel]      at (4*\dx,-11mm) {es};
+\node[same]     at (5*\dx,-11mm) {es};
+\node[other]    at (6*\dx,-11mm) {de};
+
+\draw[->,>={Latex[length=1.5mm]},inkmuted,line width=0.4pt]
+  (0mm,-15.2mm) -- (6.6*\dx,-15.2mm) node[note,text=inkmuted] {rank};
+
+% verdicts
+\node[note,text=inkprimary] at (0mm,-20.4mm) {One reordering, three verdicts:};
+\node[note] at (1.6mm,-25.0mm) {all-pool: relevant move 1,5,6,7 $\to$ 2,3,4,5 \textbf{(up)}};
+\node[note] at (1.6mm,-29.4mm) {query lang.\ only: relevant slips to 2nd \textbf{(down)}};
+\node[note] at (1.6mm,-33.8mm) {other lang.\ only: relevant answers pass the negative \textbf{(up)}};
+\end{tikzpicture}

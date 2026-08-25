@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadre-retrieval"
+version = "0.1.0"
+description = "Anonymous artifact for auditing English-only multilingual-retriever adaptation and CADRE."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["multilingual-retrieval", "continual-adaptation", "information-retrieval"]
+dependencies = [
+    "torch>=2.4",
+    "transformers==5.14.1",
+    "datasets>=2.19,<3",
+    "accelerate==1.14.0",
+    "peft==0.19.1",
+    "ir_measures==0.4.3",
+    "numpy>=1.24",
+    "sentencepiece>=0.2",
+    "protobuf>=5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

@@ -1,0 +1,4 @@
+# Preserve upstream ACM files and the author-curated bibliography byte-for-byte.
+paper/acmart.cls whitespace=-trailing-space
+paper/ACM-Reference-Format.bst whitespace=-trailing-space
+paper/references.bib whitespace=-trailing-space

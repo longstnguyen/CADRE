@@ -1,0 +1,28 @@
+{
+  "authority": "docs/PAPER_LOCK.md",
+  "protocol": "docs/CONFIRMATORY_PROTOCOL.md",
+  "status": "fiqa_locked_main_panel_complete",
+  "source_gate": "unconfirmed",
+  "full_finetune_forgetting_headline_authorized": false,
+  "method_specific_forgetting_authorized": true,
+  "completed": {
+    "fiqa_np_mrtgt_source_seeds": 3,
+    "fiqa_local_related_methods": 5,
+    "fiqa_local_related_seeds_per_method": 3,
+    "fiqa_lancer_seeds": 3,
+    "source_ci_positive_methods": ["WiSE-FT", "LoRA-64", "freeze-10"],
+    "target_perquery_miracl_cells": 24,
+    "target_perquery_mrtydi_cells": 24,
+    "np_mrtgt_lareqa_seed_cells": 6
+  },
+  "mrtgt_pareto_dominance_authorized": false,
+  "locked_analysis": "artifacts/confirmatory/fiqa_locked_analysis/locked_panel_summary.json",
+  "primary_hierarchical_analysis": "artifacts/confirmatory/fiqa_locked_analysis/locked_panel_hierarchical.json",
+  "confirmed_forgetting_cells": [
+    "LoRA-64: FiQA source up / MrTyDi-3 down",
+    "freeze-10: FiQA source up / MrTyDi-3 down"
+  ],
+  "np_task_axis": "MIRACL-4 and MrTyDi-3 down; LAReQA all/cross up; all target CIs exclude zero",
+  "mrtgt_vs_np": "MIRACL-4, LAReQA-cross, and MrTyDi-3 improve with positive paired CIs; LAReQA-all declines; source difference CI crosses zero",
+  "note": "Hierarchical seed/query inference is primary. WiSE-FT retains a positive source CI but its MrTyDi CI crosses zero, so it is not a confirmed forgetting cell. This pointer excludes pre-FiQA candidate-pool claims. MRtgt is a task-dependent mitigation/Pareto point, not a dominant or global-SOTA method."
+}
