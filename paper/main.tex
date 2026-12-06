@@ -1,10 +1,139 @@
-\documentclass[sigconf,anonymous,review]{acmart}
+%%
+%% This is file `sigconf.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,sigconf')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from sigconf.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table* 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The tagged file should start with the metadata commands.
+%% Tagging is disabled: with acmart v2.21/v2.22 and tagging=on, a document without
+%% a teaserfigure is typeset with page 1 blank and the title on page 2
+%% (reproduced with the stock samples/sigconf.tex after removing its teaser).
+%% Original block, to restore once ACM fixes this:
+%% \DocumentMetadata{
+%%  pdfversion=2.0,pdfstandard=ua-2,
+%%  testphase=latest,
+%%  tagging=on,
+%%  tagging-setup={math/setup=mathml-SE},
+%%  lang = en
+%%  }
+\DocumentMetadata{lang = en, pdfversion = 1.7}
+%% The first command in your LaTeX source after \MetaData
+%% command.
+%%
+%% For submission and review of your manuscript please change the
+%% command to \documentclass[manuscript, screen, review]{acmart}.
+%%
+%% When submitting camera ready or to TAPS, please change the command
+%% to \documentclass[sigconf]{acmart} or whichever template is required
+%% for your publication.
+%%
+%%
+\documentclass[sigconf]{acmart}
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
 
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\copyrightyear{2027}
+\acmYear{2027}
+\setcopyright{cc}
+\setcctype{by}
+\acmConference[WSDM '27]{Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining}{February 15--19, 2027}{Hong Kong, China}
+\acmBooktitle{Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27), February 15--19, 2027, Hong Kong, China}
+\acmDOI{10.1145/3862322.3863662}
+\acmISBN{979-8-4007-3117-4/2027/02}
+\settopmatter{printacmref=true}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%
+%% Paper-specific packages and macros.
 \usepackage{booktabs}
+\usepackage{balance}
+\usepackage{etoolbox}
+
+% Balance only the final page: \balance from the start of the references would
+% also act on the page where they begin (overfull there).  Trigger it at the
+% first reference typeset on the last page instead.  Recheck \CadreBalanceAt
+% whenever the page layout changes (for example after adding the authors).
+\newcounter{cadrebibitem}
+\newcommand{\CadreBalanceAt}{24}
+\makeatletter
+\AtBeginEnvironment{thebibliography}{%
+  \let\cadre@bibitem\bibitem
+  \def\bibitem{\stepcounter{cadrebibitem}%
+    \ifnum\value{cadrebibitem}=\CadreBalanceAt\relax\balance\fi
+    \cadre@bibitem}}
+\makeatother
 \usepackage{multirow}
 \usepackage{tikz}
 \usepackage{xcolor}
-\usepackage{placeins}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
@@ -27,66 +156,94 @@
 \setlength{\tabcolsep}{3pt}
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 
-\AtBeginDocument{%
-  \providecommand\BibTeX{{%
-    Bib\TeX}}}
+% Extra separation between stacked panels of one table: the lower panel and
+% its label drop 2mm clear of the panel above.
+\newcommand{\PanelGap}{\par\smallskip\vspace{2mm}}
 
-%% Rights management information.  This information is sent to you
-%% when you complete the rights form.  These commands have SAMPLE
-%% values in them; it is your responsibility as an author to replace
-%% the commands and values with those provided to you when you
-%% complete the rights form.
-\setcopyright{acmlicensed}
-\copyrightyear{2027}
-\acmYear{2027}
-\acmDOI{XXXXXXX.XXXXXXX}
-%% These commands are for a PROCEEDINGS abstract or paper.
-\acmConference[WSDM '27]{The 20th ACM International Conference on Web Search and Data Mining}{February 15--19, 2027}{Hong Kong}
-
-\acmISBN{978-1-4503-XXXX-X/2027/06}
+% Table body plus a note wrapped to exactly the body's own width.  \TableBody
+% typesets the tabular and remembers how wide it came out; \TableNote then sets
+% its minipage to that width, so the note tracks the table instead of spilling
+% out to the full column or text width.
+\newsavebox{\tablebodybox}
+\newlength{\tablenotewidth}
+\newcommand{\TableBody}[1]{\sbox{\tablebodybox}{#1}\usebox{\tablebodybox}}
+\newcommand{\TableNote}[1]{%
+  \par\smallskip
+  \begingroup
+  \setlength{\tablenotewidth}{\linewidth}%
+  \ifdim\wd\tablebodybox>0pt \setlength{\tablenotewidth}{\wd\tablebodybox}\fi
+  \begin{minipage}{\tablenotewidth}
+    \footnotesize
+    \setlength{\leftskip}{0pt}%
+    \setlength{\rightskip}{0pt}%
+    \setlength{\parfillskip}{0pt plus 1fil}%
+    \noindent #1
+  \end{minipage}%
+  \endgroup
+}
 
 \input{tables/result_macros}
+\input{tables/camera_ready_macros}
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
 
 \title[English-Only Adaptation Splits Retrieval Axes]{English-Only Adaptation
 Splits Monolingual and Cross-Lingual Retrieval: Task-Axis Dissociation and
 Retention Trade-offs}
 
-\author{Anonymous Author(s)}
-\renewcommand{\shortauthors}{Anonymous Author(s)}
+%% Must match the ACM rightsreview form for prp2082 character for character.
+\author{Long S. T. Nguyen}
+\correspondingauthor
+\orcid{0009-0008-7488-4714}
+\affiliation{%
+  \institution{Ho Chi Minh City University of Technology (HCMUT), VNU-HCM}
+  \city{Ho Chi Minh City}
+  \country{Vietnam}}
+\affiliation{%
+  \institution{Center for AI Research (CAIR), VinUniversity}
+  \city{Hanoi}
+  \country{Vietnam}}
+\email{long.nst@vinuni.edu.vn}
 
-\affiliation{\institution{Anonymous Institution}}
+\renewcommand{\shortauthors}{Long S. T. Nguyen}
 
-\begin{document}
 
 \begin{abstract}
-Multilingual retrievers are often refreshed with English relevance labels,
-although the update changes functions served in other languages. We audit this
-change as a controlled paired intervention, calling it functional forgetting
-only when paired intervals support both a held-out English gain and a target
-decline. Full fine-tuning of multilingual E5-base on FiQA separates evaluation
-axes: MIRACL nDCG@10 falls by $0.010$ (CI $[-0.018,-0.001]$), Mr.TyDi also
-falls, while official LAReQA all-pool mAP rises by $0.054$. Post-target
-candidate-pool diagnostics clarify that these scores measure different
-utilities. Across 24
-method-by-seed endpoints from eight update methods, LAReQA all-pool and
-cross-language-restricted mAP rise in every endpoint, whereas
-same-language-restricted mAP and own-language top-1 rate fall. The all-pool
-change is strongly associated with the top-1-rate change ($r=-0.94$;
-three-seed method means, $r=-0.96$), but this is a descriptive association,
-not a causal decomposition. It shows that mixed-pool strong alignment and
-within-language ranking cannot substitute for one another. A saturated
-held-out NQ source pair-pool diagnostic sharpens the distinction: the update
-changes source nDCG@10 by only $+0.002$ and lowers both restricted-pool mAPs,
-yet all-pool mAP rises by $0.084$. To test whether the trade-off can move, we
-introduce CADRE, Cosine-Anchored Document REtention. During the English update,
-CADRE keeps document embeddings near the frozen model on 1,000 unlabeled
-target-language passages. Against matched full fine-tuning, its three-seed
-means improve both LAReQA restricted-pool evaluations while all-pool mAP
-falls. Only LoRA-64 and layer freezing pass a source-up/target-down gate in the
-FiQA panel; a precommitted
-NF-Corpus replication supplies a clean full-fine-tuning case in which CADRE is
-source-noninferior. Multilingual adaptation should be reported per retrieval
-axis and candidate pool, not as one interchangeable average.
+Multilingual retrievers are often refreshed with English relevance labels, yet
+each update also rewrites the retrieval functions served in every other
+language. Existing
+audits commonly summarize multilingual quality with one benchmark or macro
+average, implicitly treating candidate pools as interchangeable. This is
+unsafe: MIRACL and Mr.TyDi rank within the query language, whereas LAReQA makes
+answers from eleven languages compete in one pool, so its score also reflects
+cross-language calibration. We audit English-only adaptation as a
+paired intervention and call a change functional forgetting only when
+confidence intervals support both a held-out English gain and a target
+decline. Full fine-tuning of multilingual E5-base on FiQA separates the axes:
+MIRACL nDCG@10 falls by $0.010$ (CI $[-0.018,-0.001]$), Mr.TyDi also falls,
+while official LAReQA all-pool mAP rises by $0.054$. In a post-target
+candidate-pool decomposition of all 24 method-by-seed endpoints from eight
+update methods, LAReQA all-pool and
+cross-language-restricted mAP rise every time, whereas same-language mAP and
+own-language top-1 rate fall every time, and a score offset that leaves both
+restricted rankings unchanged reproduces the full fine-tuning all-pool gain on
+the frozen pretrained model. Thus mixed-pool alignment and within-language
+ranking are not interchangeable. To test whether this
+trade-off is movable, we use a deliberately minimal probe, Cosine-Anchored
+Document REtention (CADRE), which keeps document embeddings near the frozen
+model on 1,000 unlabeled passages from the target corpora a deployment already
+indexes. Relative to matched full
+fine-tuning, CADRE raises the three-seed means on both LAReQA restricted-pool
+evaluations while all-pool mAP falls, shifting the frontier without dominating
+it. Only LoRA-64
+and layer freezing pass the FiQA forgetting gate; a precommitted NF-Corpus
+replication supplies a clean full-fine-tuning case in which CADRE is
+source-noninferior. Multilingual adaptation should therefore be audited per
+retrieval axis and candidate pool, not per average. Code, audited
+artifacts, and the supplementary material are available at
+\href{https://github.com/longstnguyen/CADRE}{github.com/longstnguyen/CADRE}.
 \end{abstract}
 
 \keywords{multilingual retrieval, cross-lingual information retrieval,
@@ -124,189 +281,158 @@ continual adaptation, functional forgetting, representation retention}
 
 \maketitle
 
+\vspace*{-0.1cm}
 \section{Introduction}
 
 Multilingual retrievers are commonly initialized from checkpoints trained on
 multilingual text and English-heavy relevance supervision
 \cite{wang2024multie5,zhang2022bestpractices}, and they keep changing after
-deployment. A later update uses the newest or most abundant labeled traffic,
-which is usually English, while the system must continue serving every other
-language. Continued fine-tuning is known to weaken cross-lingual
-representations \cite{liu2020continual}, but a deployment decision needs a
-sharper answer: which retrieval functions improve, which decline, and under
-what update conditions?
+deployment: later updates use the newest or most abundant labeled traffic,
+usually English, while the system must keep serving every other language.
+Continued fine-tuning can weaken cross-lingual representations
+\cite{liu2020continual}, but that observation is not yet a deployment
+diagnosis. We must know which retrieval function changed, whether English
+actually improved, and whether a safer operating point exists.
 
-The candidate pool can change what an evaluation result means. MIRACL and Mr.TyDi
-rank documents inside the query language \cite{zhang2023miracl,zhang2021mrtydi}.
-LAReQA instead makes candidates from eleven languages compete in one shared
-pool to test strong cross-lingual alignment \cite{roy2020lareqa}. Treating
-these results as interchangeable observations of one latent multilingual
-capability is unsafe. A common pool jointly tests relevance ordering and
-cross-language score calibration, including whether candidates in the query's
-own language receive a systematic advantage. An update can therefore improve
-competition across languages while degrading ranking within a language. Both
-changes are real, but they answer different retrieval questions.
+The candidate pool can change what an evaluation result means. MIRACL and
+Mr.TyDi rank documents inside the query language
+\cite{zhang2023miracl,zhang2021mrtydi}, isolating ranking within a language;
+LAReQA makes candidates from eleven languages compete in one shared pool to
+test strong cross-lingual alignment \cite{roy2020lareqa}, so it also tests
+cross-language score calibration and language preference. An update can
+therefore improve competition across languages while degrading ranking within
+one. That is what we observe: a single English-only update moves MIRACL and
+Mr.TyDi down while moving official LAReQA up, so an audit that reports either
+result alone as a scalar change in ``multilingual ability'' would record the
+opposite verdict depending on which benchmark it happened to pick.
 
-We study English-only relevance adaptation as a controlled paired
-intervention. \emph{English-only} describes the labeled update, not the
+We study English-only relevance adaptation as a controlled
+intervention; \emph{English-only} describes the labeled update, not the
 backbone's pretraining history. We call an outcome \emph{functional
-forgetting} only when paired confidence intervals support both an improvement
+forgetting} only when paired confidence intervals support an improvement
 on held-out English retrieval and a decline on a predeclared target metric.
-Unlike benchmark-level multilingual audits, we pair the same checkpoints,
-reuse one scored candidate set across restrictions, and separate functional
-forgetting from target decline through this joint source--target gate.
-We organize the evaluation around four \textit{Research Questions} (RQs).
+Pairing checkpoints and reusing each LAReQA score matrix across pool
+restrictions lets this joint source--target gate separate target degradation
+from functional forgetting. These distinctions motivate four
+\textit{Research Questions} (RQs) in Section~\ref{sec:results}.
 
-\smallskip
-\noindent\textbf{RQ1.} \textit{When does an English-only update pass the joint
-source-up\slash target-down gate?}
+To test whether the English objective fixes that frontier, we introduce
+\textit{\textbf{C}osine-\textbf{A}nchored \textbf{D}ocument \textbf{RE}tention}
+(CADRE), which during the English update keeps
+document-role embeddings close to a frozen pretrained encoder on 1,000
+unlabeled target-language passages. It uses no target query, relevance
+judgment, or target metric; its anchors are documents of the kind a deployed
+index already holds, which makes it target-aware rather than target-data-free.
+CADRE deliberately reuses the feature-preservation primitive of
+distillation-based retention \cite{li2018lwf,romero2015fitnets} instead of
+proposing a new objective, so that it isolates one intervention question: can
+preserving a deployed document function move the diagnosed trade-off?
 
-\smallskip
-\noindent\textbf{RQ2.} \textit{Do same-language ranking and shared-pool
-cross-language retrieval respond differently to that update, and what does the
-shared-pool aggregate actually measure?}
-
-\smallskip
-\noindent\textbf{RQ3.} \textit{Can label-free retention move the
-source--target frontier, and how does it compare with matched adaptation and
-retention baselines?}
-
-\smallskip
-\noindent\textbf{RQ4.} \textit{Which effects replicate across seeds, target
-collections, source domains, and model families?}
-
-\smallskip
-To
-test whether the English objective uniquely determines that frontier, we add
-CADRE (Cosine-Anchored Document REtention), a deliberately minimal retention
-control that keeps document embeddings close to the frozen pretrained model on
-1,000 unlabeled multilingual passages during the English update. CADRE uses no
-target query, relevance judgment, or target metric, but it is target-aware and
-is not target-data-free. Its primitive is ordinary cosine matching; what it
-contributes is a controlled test of whether the observed trade-off is
-intrinsic to the source loss or an operating point that can be moved.
-
-Three findings organize the evidence. First, the evaluator can reverse the
-verdict because candidate pools define distinct utilities. In all 24
-method-by-seed LAReQA endpoints, the same-language restriction falls while the
-official all-pool mAP and cross-language restriction rise. Own-language top-1
-share also falls in every endpoint, and its change is strongly associated with
-the all-pool change at Pearson $r=\PoolBiasPearsonEst$. The association remains
-strong after aggregation by method and after removing each method mean, so it
-is not explained only by one recipe. A descriptive five-encoder panel supplies
-a related candidate-pool crossing under an identical pool, while a saturated
-source diagnostic shows that all-pool strong alignment can improve even when both
-restricted-pool evaluations decline. These results do not invalidate LAReQA;
-they show why its intended mixed-pool utility must not replace within-pool
-ranking diagnostics.
-Second, forgetting depends on a successful source update: FiQA full
-fine-tuning has an inconclusive source gain, LoRA-64 and layer freezing pass
-the joint gate, and a precommitted NF-Corpus replication supplies the clean
-full-fine-tuning case. Third, the operating point is controllable but not
-free. At the three-seed point estimate, CADRE improves both LAReQA
-restricted-pool evaluations relative to matched full fine-tuning while
-scoring lower on the all-pool evaluation. Broader dense, sparse, and
-late-interaction diagnostics delimit where these patterns travel.
-
-Our contributions are:
+The evidence yields three conclusions. First, candidate pools can reverse the
+verdict: a post-target decomposition shows all 24 method-by-seed LAReQA
+endpoints improving the official all-pool and cross-language-restricted scores
+while degrading same-language ranking and own-language top-1 rate; the
+all-pool change is strongly associated with that top-1 shift
+($r=\PoolBiasPearsonEst$), and an own-language score offset applied to the
+frozen pretrained checkpoint, which cannot change either restricted ranking,
+reproduces the full fine-tuning all-pool gain by itself.
+Second, strict source evidence changes which target declines count as
+forgetting: the FiQA gate identifies rank-64 \textit{Low-Rank Adaptation}
+(LoRA) and layer freezing, while a
+precommitted NF-Corpus replication provides the clean full-fine-tuning case.
+Third, CADRE moves the frontier: it raises the three-seed means on both
+restricted-pool evaluations over matched full fine-tuning while reducing
+all-pool \textit{mean Average Precision} (mAP). Dense, sparse, and
+late-interaction diagnostics then test how far this intervention contract
+transfers. Our contributions are as follows.
 
 \begin{itemize}
   \item We audit one shared candidate pool through same-language and
-  cross-language restrictions plus an own-language top-1 statistic. Across 24
-  method-by-seed endpoints, robust descriptive associations explain why
-  mixed-pool strong alignment and within-language ranking can move apart; a
-  five-checkpoint panel supplies a complementary observational crossing.
+  cross-language restrictions plus an own-language top-1 statistic, exposing
+  how mixed-pool alignment and within-language ranking can move apart, and
+  show by intervening on scores alone that much of the mixed-pool gain is
+  cross-language score calibration.
   \item We introduce an axis-aware paired audit that distinguishes supported
   functional forgetting from target decline after an inconclusive source
   update, and report which of eight update methods actually pass it.
-  \item We use CADRE as a controlled probe of the source--target frontier. It
-  is source-noninferior in the precommitted NF-Corpus replication and recovers
-  several target axes, while explicit crossings show that no method dominates
-  every retrieval axis.
-  \item We map where these conclusions transfer using two source domains, a
-  20-language panel spanning seven dense checkpoints, sparse and native
-  late-interaction boundaries, paired drift analysis, and controlled role and
-  anchor-budget diagnostics.
+  \item We define a retention contract that consumes only unlabeled
+  target-language passages and changes nothing at query time, and use CADRE
+  to show that the source--target operating point can be shifted under this
+  contract rather than being fixed by the English objective.
+  \item We map where these conclusions transfer, using two source domains, a
+  20-language dense panel, sparse and native late-interaction boundaries,
+  paired drift analysis, and controlled role and anchor diagnostics.
 \end{itemize}
 
 \section{Related Work}
 
 \noindent\textbf{Multilingual retrieval and evaluation axes.}\quad
-Multilingual E5, mContriever, and mAggretriever establish strong transfer from
-multilingual pretraining and English retrieval supervision
-\cite{wang2024multie5,izacard2022contriever,lin2023maggretriever}. Public
-encoders now span mGTE, BGE-M3,
+Multilingual E5, mContriever, and mAggretriever leverage multilingual
+pretraining and English retrieval supervision
+\cite{wang2024multie5,izacard2022contriever,lin2023maggretriever};
+encoders include mGTE, BGE-M3,
 Harrier\footnote{\url{https://huggingface.co/microsoft/harrier-oss-v1-270m}},
-and Qwen3 Embedding
-\cite{zhang2024mgte,chen2024bgem3,zhang2025qwen3embedding},
-with learned-sparse and late-interaction systems adding distinct scoring
+and Qwen3 Embedding \cite{zhang2024mgte,chen2024bgem3,zhang2025qwen3embedding},
+alongside learned-sparse and late-interaction scoring
 families \cite{geng2024sparse,jha2024jinacolbert,louis2025colbertxm}. Evaluation
-is not one axis: MIRACL and Mr.TyDi use language-specific pools, whereas
-LAReQA tests strong alignment in a shared multilingual pool
-\cite{zhang2023miracl,zhang2021mrtydi,roy2020lareqa}; XTREME-R further
-disaggregates LAReQA by input and target language \cite{ruder2021xtremer}.
-Transfer also depends on relevance-data language, and multilingual IR and RAG
-exhibit language-dependent score bias
-\cite{zhang2022bestpractices,yang2024languagebias,park2026delp}. These works
-establish transfer and pool effects, but absolute scores do not reveal how the
-same checkpoint changes after a controlled source-only update.
+differs by pool: MIRACL and Mr.TyDi use language-specific pools whereas LAReQA
+tests alignment in a shared multilingual pool
+\cite{zhang2023miracl,zhang2021mrtydi,roy2020lareqa}; XTREME-R disaggregates
+LAReQA by input and target language \cite{ruder2021xtremer}. Transfer also
+depends on relevance-data language: multilingual \textit{Information Retrieval}
+(IR) and \textit{retrieval-augmented generation} exhibit
+language-dependent score bias
+\cite{zhang2022bestpractices,yang2024languagebias,park2026delp}. Yet absolute
+scores do not reveal how one checkpoint changes after a controlled source-only
+update.
 
 \smallskip
 \noindent\textbf{Retention during adaptation.}\quad
-Fine-tuning can weaken cross-lingual representations; continual learning has
-countered this with parameter and cross-lingual memory constraints
-\cite{liu2020continual}. Multilingual reranking likewise motivates adapters
-and sparse masks \cite{litschko2022parameter}. The closest dual-encoder study
+Fine-tuning can weaken cross-lingual representations; continual learning
+counters this with parameter and cross-lingual memory constraints
+\cite{liu2020continual}. Multilingual reranking motivates adapters
+and sparse masks \cite{litschko2022parameter}. Distillation-based retention
+preserves a frozen model's outputs, features, or pairwise relations
+\cite{li2018lwf,romero2015fitnets,park2019rkd}; CADRE instantiates the feature
+form on target-corpus documents, and RQ3 compares feature and relational forms
+directly. The closest dual-encoder study
 uses low-rate query-only tuning while freezing the document encoder
 \cite{vasilyev2025preserving}; training-free document transformation avoids a
-learned update altogether \cite{wang2025qaencoder}. Our comparison instead
-updates the deployed retriever and includes parameter anchoring with L2-SP
-\cite{li2018l2sp}, checkpoint interpolation with WiSE-FT
+learned update \cite{wang2025qaencoder}. Our panel updates the deployed
+retriever and compares L2-SP parameter anchoring \cite{li2018l2sp}, WiSE-FT
+checkpoint interpolation
 \cite{wortsman2022wiseft}, LoRA \cite{hu2022lora}, layer freezing, and
 multilingual knowledge distillation \cite{reimers2020mkd}. These methods
-constrain different objects, but prior comparisons do not jointly require a
-held-out source gain or separate language-restricted from shared-pool utility.
+constrain different objects, but prior comparisons neither require a held-out
+source gain nor separate language-restricted from shared-pool utility.
 
 \smallskip
 \noindent\textbf{Alignment with additional supervision.}\quad
 LANCER is the closest intervention baseline: it combines English relevance
-with general multilingual text and erases linearly recoverable language
-concepts \cite{huang2024lancer}. Our port keeps its released loss but replaces
-unavailable local mC4 processing with public FLORES-200 text \cite{nllb2022}
-and uses a larger auxiliary batch, so it is formula-faithful and
-source-update-matched rather than an official reproduction. CLEAR uses
-translated target queries and reverse training \cite{lee2026clear},
-JSD+InfoNCE uses translated positive passages \cite{hong2026semantic}, DCL and
-MIMO use parallel or multilingual retrieval training
-\cite{huang2026dcl,jang2026mimo}, and
-BDUMDR multilingual relevance, mining, topic, and generation stages
-\cite{huang2025bdumdr}. These methods change the supervision contract and
-therefore do not enter our controlled source-relevance table. LangSAE instead
-edits language features after training \cite{kim2026langsae}; a Korean--English
-study finds a mono/cross trade-off and partial recovery through weight
-averaging \cite{jang2026korean}. Both inform the boundary, but neither matches
-our joint gate and fixed source-relevance comparison.
+with multilingual text and erases linearly recoverable language
+concepts \cite{huang2024lancer}. Our formula-faithful port retains its released
+loss, substitutes public FLORES-200 text \cite{nllb2022} for the unreleased
+mC4 processing, and uses a larger auxiliary batch. Systems adding translated
+queries or passages \cite{lee2026clear,hong2026semantic}, parallel or
+multilingual retrieval training \cite{huang2026dcl,jang2026mimo}, or staged
+multilingual pipelines \cite{huang2025bdumdr} change the supervision contract
+and fall outside our controlled table. LangSAE edits language features after
+training \cite{kim2026langsae}, and a Korean--English study recovers part of a
+mono/cross trade-off by weight averaging \cite{jang2026korean}; neither applies
+a joint gate under fixed source relevance.
 
 \smallskip
 \noindent\textbf{Positioning.}\quad
-Prior work leaves two quantities conflated: target decline without a confirmed
+Prior work conflates two quantities: target decline without a confirmed
 source gain, and mixed-pool alignment with within-language ranking. Our novelty
-is their controlled separation. We trace one English-only update across
+is their controlled separation: we trace one English-only update across
 candidate-pool axes, require a joint source-up/target-down gate before calling
-forgetting, and test with CADRE whether retention can move the resulting
-frontier. Eight update methods, two source domains, seven dense backbones, and
-two scoring-family boundaries establish where that account holds. Neither
-English-only transfer nor cosine preservation is itself novel;
-Equation~\ref{eq:retention-loss} is deliberately simple so that the result is
-about the diagnosed failure mode and intervention contract, not objective
-engineering.
+forgetting, and test with CADRE whether retention moves the resulting frontier.
+Equation~\ref{eq:retention-loss} is deliberately simple so that these effects
+are not confounded with objective engineering.
 
 \section{CADRE}
 \label{sec:cadre}
-
-CADRE changes the training objective while leaving the deployed retriever
-unchanged. We first state the adaptation contract and English source loss,
-then define the retention term and its training and inference behavior.
 
 \subsection{Adaptation contract and estimand}
 
@@ -320,18 +446,15 @@ and $T$ one target evaluator. We compare the final parameters $\theta^\star$
 with the shared initialization through
 $\Delta_E=U_E(\theta^\star)-U_E(\theta_0)$. A
 source--target cell is a valid functional-forgetting case only if the 95\%
-confidence interval for $\Delta_S$ lies strictly above zero and that for
-$\Delta_T$ lies strictly below zero. If the source interval crosses zero, we
-report adaptation instability. If supported changes have opposite signs
+\textit{Confidence Interval} (CI) for $\Delta_S$ lies strictly above zero and
+that for $\Delta_T$ lies strictly below zero. If the source interval crosses
+zero, we report an unconfirmed source gain. If supported changes have opposite signs
 across target evaluators, we report task-axis dissociation. These terms
 concern retrieval functions under specified pools, not a model's general
-linguistic knowledge.
-
-Every trainable row receives the same $D_s$. No reported confirmatory target
-qrels, queries, or scores enter training or checkpoint selection. Method
-coefficients were frozen before the clean confirmatory reruns. The comparison
-rows share the English relevance triples but are not matched on auxiliary data
-or total compute.
+linguistic knowledge. Every trainable row receives the same $D_s$, method
+coefficients were frozen before the clean confirmatory reruns, and no reported
+confirmatory target qrel, query, or score enters training or checkpoint
+selection.
 
 \subsection{English source objective}
 
@@ -340,7 +463,7 @@ query role and to $f^d_\theta(t)\in\mathbb{R}^h$ in the document role, where
 $h$ is the embedding dimension. The superscripts denote role-specific input
 formatting, not separate parameter sets. In the primary E5 setting, both
 outputs are mean-pooled and $\ell_2$-normalized. For a source minibatch
-$\mathcal{B}_s=\{(q_i,d_i^+,d_i^-)\}_{i=1}^{B}$, we form the ordered candidate
+$\{(q_i,d_i^+,d_i^-)\}_{i=1}^{B}$, we form the ordered candidate
 list $(c_1,\ldots,c_{2B})=(d_1^+,\ldots,d_B^+,d_1^-,\ldots,d_B^-)$ and scores
 $z_{ij}=f^q_\theta(q_i)^\top f^d_\theta(c_j)/\tau$, with $\tau=0.02$. Let
 $r_{ij}=1$ exactly when source training qrels judge candidate $c_j$ relevant
@@ -361,8 +484,8 @@ $B\times2B$ matrix shown in the upper path of Figure~\ref{fig:cadre}.
 
 CADRE keeps the English supervision and source loss unchanged. It adds a
 fixed pool $A$ of 1,000 unlabeled MIRACL passages from Swahili, Telugu,
-Bengali, and Yoruba. At every source step, it samples
-$\mathcal{B}_A=(x_1,\ldots,x_B)$ uniformly from $A$ with replacement, sends
+Bengali, and Yoruba. At every source step, it samples anchors
+$x_1,\ldots,x_B$ uniformly from $A$ with replacement, sends
 the same $x_i$ through the trainable student and a no-gradient copy of
 $\theta_0$ in the document role, and averages
 \begin{equation}
@@ -375,28 +498,33 @@ The complete objective is
 L(\theta)=L_s(\theta)+\lambda L_{\mathrm{ret}}(\theta),\qquad \lambda=8.
 \label{eq:cadre}
 \end{equation}
-Here $\cos$ denotes cosine similarity, so Equation~\ref{eq:retention-loss}
-acts on embedding direction. It does not constrain pre-normalization
-magnitudes, the query-role function, or individual rankings. CADRE is
+Here $\cos$ is cosine similarity, so Equation~\ref{eq:retention-loss} acts on
+embedding direction, leaving pre-normalization magnitudes, the query-role
+function, and individual rankings unconstrained. Both embeddings are
+unit-normalized, and unit vectors $a,b$ satisfy
+$\lVert a-b\rVert_2^2=2(1-\cos(a,b))$, so Equation~\ref{eq:retention-loss}
+is exactly $\ell_2$ feature distillation on the deployed embeddings with weight
+$\lambda/2$; RQ3 tests magnitude-aware and relational variants. CADRE is
 therefore label-free target-aware retention, not target-data-free adaptation.
 The coefficient $\lambda$ sets the operating point between source fitting and
 retention; $\lambda=0$ recovers matched full fine-tuning. We fixed $\lambda=8$
-during an exploratory pilot, before the clean confirmatory reruns, and did not
-retune it on any reported confirmatory target result.
+as one exploratory-pilot operating point before the clean confirmatory reruns,
+then froze it without retuning; we do not claim it is optimal, and a
+post-target sweep in RQ3 maps how the operating point moves with $\lambda$.
 
 \subsection{Optimization and deployment}
 
-Gradients from Equation~\ref{eq:cadre} update only $\theta$; the teacher
-$\theta_0$ remains fixed. The reported epoch yields $\theta^\star$. Relative
+Equation~\ref{eq:cadre} updates only $\theta$; $\theta_0$ remains fixed. The
+reported epoch yields $\theta^\star$. Relative
 to full fine-tuning, each step adds one student document pass and one
 no-gradient teacher document pass over the anchor minibatch. At inference,
 $\theta_0$ is discarded and $\theta^\star$ uses the same pooling rule, index,
 similarity function, and single-encoder serving path as full fine-tuning. CADRE
 therefore adds no query-time branch, target-language detector, or inference
 cost. It tests whether retaining one document-role function moves the
-source--target operating point; it does not claim to preserve every
-multilingual function. Figure~\ref{fig:cadre} traces these quantities through
-one exact training step.
+source--target operating point, isolating that deployed function while leaving
+other multilingual functions unconstrained. Figure~\ref{fig:cadre} traces
+these quantities through one exact training step.
 
 \begin{figure*}[!ht]
   \centering
@@ -431,160 +559,98 @@ one exact training step.
 
 \section{Experimental Design}
 
-The design separates three evidence tiers: a confirmatory FiQA panel, a
+The design has three evidence tiers: a confirmatory FiQA panel, a
 precommitted NF-Corpus source-domain replication, and bounded post-target
-diagnostics. Within each tier, we distinguish controlled update comparisons
-from descriptive breadth analyses and keep the supervision, evaluator, and
-checkpoint-selection contracts explicit.
+diagnostics. Within each we separate controlled update comparisons from
+descriptive breadth analyses and keep the supervision, evaluator, and
+checkpoint contracts explicit.
 
 \subsection{Datasets}
 
-The collections serve three distinct roles: English source adaptation,
-same-language target evaluation, and shared-pool target evaluation.
-Table~\ref{tab:data-stats} reports only the splits and language slices used in
-our experiments, together with update or anchor counts where applicable.
-
-\noindent\textbf{FiQA.}\quad
-FiQA is the primary English source domain, using the official BEIR train,
-validation, and test partitions \cite{maia2018fiqa,thakur2021beir}. A frozen
-pretrained E5-base retriever mines the highest-ranked non-relevant document
-from the complete 57,638-document corpus for each training query. Pairing it
-with every judged positive yields 14,166 source triples from 5,500 queries;
-the 500 validation queries select the update, and 648 test queries measure the
-held-out source effect. Its labeled English financial queries instantiate the
-deployment update, while its compact corpus permits exact mining and
-full-corpus evaluation.
+The collections serve three roles: English source adaptation, same-language
+target evaluation, and shared-pool target evaluation. Table~S1 of the supplementary
+material (released with the code) lists every split, language slice, and update
+or anchor count used below.
 
 \smallskip
-\noindent\textbf{NF-Corpus.}\quad
-We use NF-Corpus as the precommitted second English source domain
-\cite{thakur2021beir}. It has official train, validation, and test qrels and a
-3,633-document corpus. We mine exact full-corpus hard negatives as for FiQA
-and apply a deterministic query-balanced cap of 14,166 positive triples to
-match the primary update budget; its 323-query test split is opened only after
-source-only selection. Its biomedical domain changes the English source while
-retaining the same BEIR retrieval protocol, making it a source-domain rather
-than a within-FiQA replication.
+\noindent\textbf{English source domains.}\quad
+FiQA is the primary source \cite{maia2018fiqa,thakur2021beir}: its labeled
+financial queries instantiate the deployment update, and its compact
+57,638-document corpus permits exact mining and full-corpus evaluation. A
+frozen pretrained E5-base retriever mines the highest-ranked non-relevant
+document per training query; pairing it with every judged positive yields
+14,166 triples from 5,500 queries, with 500 validation queries selecting the
+update and 648 test queries measuring the held-out source effect. NF-Corpus is the precommitted
+second source \cite{thakur2021beir}. Its biomedical domain changes the English
+source while keeping the same BEIR protocol, making it a source-domain rather
+than a within-FiQA replication; we mine negatives identically, cap triples at
+the same 14,166 by a deterministic query-balanced rule, and open its 323-query
+test split only after source-only selection.
 
 \smallskip
-\noindent\textbf{MIRACL.}\quad
-MIRACL tests same-language retrieval against a separate corpus in each query
-language \cite{zhang2023miracl}. The primary target slice is the development
-split in Swahili, Telugu, Bengali, and Yoruba, totaling 1,840 queries and
-996,311 language-specific passages. We select it because native relevance
-labels and per-language candidate pools directly test the within-language
-ranking axis across different scripts and resource levels. The same corpus
-supplies CADRE's unlabeled anchor passages, but no MIRACL query, qrel, or score
-enters training or checkpoint selection.
-
-\smallskip
-\noindent\textbf{LAReQA.}\quad
-LAReQA evaluates answer retrieval in one shared pool across eleven languages
-\cite{roy2020lareqa,ruder2021xtremer}. We score all 13,090 queries against the
-same 13,014 candidates. This common pool supports the official all-pool metric
-and the two candidate-restriction diagnostics used to separate within-language
-ranking from cross-language competition, making it the direct evaluator of
-RQ2's task-axis dissociation.
-
-\smallskip
-\noindent\textbf{Mr.TyDi.}\quad
-Mr.TyDi provides native per-language retrieval collections
-\cite{zhang2021mrtydi}. We use the Swahili, Telugu, and Bengali test splits,
-for 1,427 queries and 988,972 language-specific passages in total. Together
-with MIRACL, its independent queries, judgments, and native metrics test
-whether the same-language effect survives a second retrieval benchmark.
+\noindent\textbf{Target evaluators.}\quad
+MIRACL and Mr.TyDi rank against a separate native corpus in each query
+language \cite{zhang2023miracl,zhang2021mrtydi} and therefore test the
+within-language axis directly. We use MIRACL development data in Swahili,
+Telugu, Bengali, and Yoruba and Mr.TyDi test data in Swahili, Telugu, and
+Bengali, so the same-language effect must survive distinct query sets,
+judgments, and native metrics across scripts and resource levels. LAReQA
+instead scores all 13,090 queries against one shared
+13,014-candidate pool spanning eleven languages
+\cite{roy2020lareqa,ruder2021xtremer}. That common pool carries both the
+official all-pool metric and the two candidate restrictions of RQ2, making it
+the direct evaluator of task-axis dissociation. MIRACL also supplies CADRE's
+unlabeled anchors, but no MIRACL query, qrel, or score enters training or
+checkpoint selection. Throughout, ``target language'' means unseen during the
+labeled English update, not unseen during multilingual pretraining.
 
 \smallskip
 \noindent\textbf{Auxiliary unlabeled text.}\quad
 CADRE samples 1,000 passages from the four MIRACL target-language corpora.
-Multilingual KD uses English--target parallel sentences from FLORES-200, while
-LANCER samples FLORES text independently in 16 languages
-\cite{nllb2022}. These resources are label-free but not resource-matched, so
-the method panel is a controlled comparison of update strategies rather than
-a global leaderboard.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{Statistics of the evaluated dataset slices.}
-  \label{tab:data-stats}
-  \input{tables/dataset_statistics}
-\end{table*}
-The MIRACL and Mr.TyDi corpus counts in Table~\ref{tab:data-stats} sum their
-language-specific collections; LAReQA instead reuses one shared candidate
-pool for every query language. ``Target language'' means unseen during the
-labeled English update, not unseen during multilingual pretraining.
+Multilingual \textit{Knowledge Distillation} (KD) uses English--target parallel
+sentences from FLORES-200, while
+LANCER samples FLORES text independently in 16 languages \cite{nllb2022}.
+These resources are label-free but not resource-matched, so the method panel
+is a controlled comparison of update strategies rather than a global
+leaderboard.
 
 \subsection{Baselines}
 
 The panel spans four controls on adaptation: no update or unrestricted full
-FT, parameter or capacity restriction, auxiliary multilingual alignment, and
+\textit{Fine-Tuning} (FT), parameter or capacity restriction, auxiliary
+multilingual alignment, and
 document-function retention. This coverage tests whether CADRE's trade-off is
 specific to its protected function rather than merely smaller parameter
-movement or access to multilingual text.
-
-All trainable FiQA rows receive the same 14,166 English relevance triples.
-No clean confirmatory target result selects a reported row, checkpoint, or
-coefficient. CADRE's $\lambda=8$ is pilot-selected and then frozen, as stated
-in Section~\ref{sec:cadre}.
-
-\noindent\textbf{Pretrained and full FT.}\quad
-The pinned multilingual E5-base checkpoint is the no-update reference. Full
-fine-tuning updates all encoder weights with $L_s$ and provides the matched
-adaptation endpoint. Together they isolate the effect of the English update
-and define the two reference points used throughout the paper.
+movement or access to multilingual text. All trainable FiQA rows receive the
+same 14,166 English relevance triples, no clean confirmatory target result
+selects a reported row, checkpoint, or coefficient, and every coefficient named
+below is listed in supplementary Table~S3.
 
 \smallskip
-\noindent\textbf{WiSE-FT \cite{wortsman2022wiseft}.}\quad
-WiSE-FT interpolates the pretrained and fully fine-tuned weights,
-$\theta_{\alpha}=(1-\alpha)\theta_0+\alpha\theta_{\mathrm{FT}}$, where
-$\theta_{\mathrm{FT}}$ is the matched full-FT checkpoint. It tests whether a
-closer point between the same two weight-space endpoints retains target
-utility. FiQA validation selects $\alpha=0.5$ from
-$\{0.1,\ldots,0.9\}$ at seed 0, and the frozen coefficient is reused for seeds
-1 and 2.
+\noindent\textbf{Reference points and parameter controls.}\quad
+The pinned multilingual E5-base checkpoint is the no-update reference and full
+fine-tuning on the English source loss the matched adaptation endpoint.
+WiSE-FT \cite{wortsman2022wiseft} interpolates these two weight-space
+endpoints, with the coefficient picked on FiQA validation from a
+$\{0.1,\ldots,0.9\}$ grid at seed 0 and frozen for seeds 1 and 2. L2-SP
+\cite{li2018l2sp} penalizes squared parameter distance from the pretrained
+weights. LoRA-64 \cite{hu2022lora} freezes the base encoder and trains rank-64
+adapters on the attention query and value projections, merged into the same
+single-encoder serving path, and Freeze-10 updates only the final two of twelve
+layers, restricting the depth rather than the rank of the update.
 
 \smallskip
-\noindent\textbf{L2-SP \cite{li2018l2sp}.}\quad
-L2-SP adds $\|\theta-\theta_0\|_2^2$ to the English source objective with
-coefficient 1. It tests direct parameter anchoring during training, without
-auxiliary multilingual text.
-
-\smallskip
-\noindent\textbf{LoRA-64 \cite{hu2022lora}.}\quad
-LoRA freezes the base encoder and trains rank-64 adapters on the attention
-query- and value-projection matrices, with scale 128 and dropout 0.05. Merged
-adapters are evaluated through the same single-encoder retrieval path as the
-other rows. This is the low-rank capacity control.
-
-\smallskip
-\noindent\textbf{Freeze-10.}\quad
-This capacity control freezes the embedding module and the first ten of twelve
-transformer layers, updating only the final two layers on the English source
-objective. Unlike LoRA, it tests whether restricting the depth of the update
-preserves target functions.
-
-\smallskip
-\noindent\textbf{Multilingual KD \cite{reimers2020mkd}.}\quad
-The distillation baseline uses parallel FLORES text. It maps both an English
-sentence and one of its four target-language translations to the frozen
-teacher's English embedding with an MSE coefficient of 1, testing multilingual
-function matching rather than parameter restriction.
-
-\smallskip
-\noindent\textbf{LANCER \cite{huang2024lancer}.}\quad
-LANCER adds its feature--language correlation penalty with coefficient 1. Each
-step forms a balanced 256-example concept batch from 16 FLORES languages; the
-parallel alignment of FLORES is not used. It tests language-invariant feature
-learning by erasing recoverable language identity rather than preserving a
-teacher function.
-
-\smallskip
-\noindent\textbf{CADRE.}\quad
-Our method adds the document-role cosine retention term in
-Equation~\ref{eq:retention-loss} with $\lambda=8$, drawing 32
-passages per step from the fixed 1,000-passage anchor pool. It shares the full
-FT optimizer, English triples, and deployed architecture, and tests whether
-preserving the indexed document function moves the source--target frontier.
+\noindent\textbf{Alignment and retention controls.}\quad
+Multilingual KD \cite{reimers2020mkd} maps an English FLORES sentence and one
+of its four target-language translations onto the frozen teacher's English
+embedding, testing multilingual function matching. LANCER
+\cite{huang2024lancer} penalizes feature--language correlation over balanced
+concept batches from 16 FLORES languages without using their parallel
+alignment, testing invariance obtained by erasing language identity rather
+than by preserving a teacher function. CADRE adds
+Equation~\ref{eq:retention-loss} on the fixed 1,000-passage pool while sharing
+the full-FT optimizer, English triples, and deployed architecture, with its
+pilot-selected weight frozen as stated in Section~\ref{sec:cadre}.
 
 \subsection{Metrics and Statistical Inference}
 
@@ -594,56 +660,25 @@ $r$. We use each benchmark's rank-sensitive retrieval metric, define the
 LAReQA candidate-pool views separately, and express every checkpoint effect as
 $\Delta_E$ from Section~\ref{sec:cadre}.
 
-\noindent\textbf{Rank-sensitive effectiveness.}\quad
-For graded relevance $g_{qr}$ at rank $r$, we use
-\begin{equation}
-\mathrm{nDCG}@k(q)=
-\frac{\sum_{r=1}^{k}(2^{g_{qr}}-1)/\log_2(r+1)}
-{\mathrm{IDCG}@k(q)}.
-\label{eq:ndcg}
-\end{equation}
-The denominator is the DCG of the ideal ordering for query $q$.
-FiQA, NF-Corpus, and MIRACL use nDCG@10. For Mr.TyDi we report its native
-MRR@100 and Recall@100, plus nDCG@10 as a cross-collection sensitivity
-measure.
-
 \smallskip
-\noindent\textbf{Average precision, reciprocal rank, and recall.}\quad
-Precision at rank $r$, average precision, and mean average precision are
-\begin{equation}
-\begin{aligned}
-P_q(r)&=\frac{1}{r}\sum_{j=1}^{r}y_{qj},\\
-\mathrm{AP}(q)&=\frac{1}{|R_q|}
-\sum_{r=1}^{|C_q|}P_q(r)y_{qr},\\
-\mathrm{mAP}&=\frac{1}{|Q|}\sum_{q\in Q}\mathrm{AP}(q).
-\end{aligned}
-\label{eq:map}
-\end{equation}
-Let $r_q^\star=\min\{r:y_{qr}=1\}$, with $r_q^\star=\infty$ when no relevant
-item is retrieved. At cutoff $K$, the other two metrics are
-\begin{equation}
-\begin{aligned}
-\mathrm{MRR}@K
-&=\frac{1}{|Q|}\sum_{q\in Q}
-\frac{\mathbf{1}[r_q^\star\le K]}{r_q^\star},\\
-\mathrm{Recall}@K
-&=\frac{1}{|Q|}\sum_{q\in Q}
-\frac{\sum_{r=1}^{K}y_{qr}}{|R_q|}.
-\end{aligned}
-\label{eq:mrr-recall}
-\end{equation}
-The reciprocal-rank contribution is zero when no relevant item appears by
-$K$.
+\noindent\textbf{Rank-sensitive effectiveness.}\quad
+FiQA, NF-Corpus, and MIRACL report \textit{normalized Discounted Cumulative
+Gain} (nDCG)@10 \cite{jarvelin2002ndcg}; LAReQA
+reports mAP over its candidate pool; Mr.TyDi reports Recall@100 and its native
+\textit{Mean Reciprocal Rank} (MRR) at cutoff 100, plus nDCG@10 as a
+cross-collection sensitivity measure. These
+follow their standard definitions \cite{manning2008ir}, which supplementary
+Section~S2 restates with the exact graded-gain, truncation, and unretrieved-query
+conventions we use.
 
 \smallskip
 \noindent\textbf{Candidate-pool axes.}\quad
 Let $\ell(t)$ denote the language of text $t$. LAReQA's official all-pool mAP
 ranks $C_q$ jointly, while the two diagnostic candidate sets are
-\begin{equation}
+\begin{equation*}
 C_q^{\mathrm{same}}=\{d\in C_q:\ell(d)=\ell(q)\},\qquad
 C_q^{\mathrm{cross}}=C_q\setminus C_q^{\mathrm{same}}.
-\label{eq:pool-restrictions}
-\end{equation}
+\end{equation*}
 Each restriction induces a new ranking, so their mAP values are not additive
 components of all-pool mAP; for each view, $R_q$ is restricted together with
 $C_q$. If $d_{q1}^{\mathrm{all}}$ is the top-ranked item in the full pool,
@@ -652,147 +687,140 @@ $|Q|^{-1}\sum_{q\in Q}\mathbf{1}[\ell(d_{q1}^{\mathrm{all}})=\ell(q)]$.
 Let $M_l$ be the query-averaged metric for language $l$. MIRACL and Mr.TyDi
 then report the unweighted language macro-average
 $|\mathcal{L}|^{-1}\sum_{l\in\mathcal{L}}M_l$.
+For compact table headers, we write \textit{LAReQA all-pool} (LA-all) and
+\textit{LAReQA cross-language-restricted} (LA-cross).
 
 \smallskip
 \noindent\textbf{Representation drift.}\quad
-For the label-free diagnostic, let $H_l$ be 200 held-out MIRACL passages in
-language $l$, disjoint from CADRE's anchors. Document drift is
-\begin{equation}
-D_l^d(\theta)=\frac{1}{|H_l|}\sum_{x\in H_l}
-\left[1-\cos\!\left(f_\theta^d(x),f_{\theta_0}^d(x)\right)\right].
-\label{eq:drift}
-\end{equation}
-Before correlation, we center drift and MIRACL damage within language. Damage
-is $-\Delta_{\mathrm{MIRACL},l}$; we report conventional Pearson $r$ and
-Spearman $\rho$. This is an associational monitor, not a causal estimand.
+For the label-free diagnostic, document drift $D_l^d(\theta)$ averages
+$1-\cos(f_\theta^d(x),f_{\theta_0}^d(x))$ over 200 held-out MIRACL passages in
+language $l$, disjoint from CADRE's anchors. Before correlation, we center
+drift and MIRACL damage $-\Delta_{\mathrm{MIRACL},l}$ within language, then
+report conventional Pearson $r$ and Spearman $\rho$. This is an associational
+monitor, not a causal estimand.
 
 \smallskip
 \noindent\textbf{Inference and decision rules.}\quad
 For predeclared contrasts, a hierarchical bootstrap first resamples the three
 training seeds and then paired queries; multilingual targets resample queries
 within language before macro-averaging. We use 20,000 draws and two-sided 95\%
-intervals. The primary contrasts are full FT versus pretrained for RQ1--RQ2
-and CADRE versus full FT for RQ3, using the joint gate defined in
-Section~\ref{sec:cadre}. Other method pairings are exploratory. For the
-NF-Corpus source comparison, CADRE is non-inferior when the lower confidence
+intervals. The primary directional contrasts are full FT versus pretrained for
+RQ1--RQ2 and CADRE versus full FT for RQ3, using the joint gate defined in
+Section~\ref{sec:cadre}. All eight method-versus-pretrained gate screens were
+frozen before the clean reruns; remaining pairwise method comparisons are
+exploratory. For the NF-Corpus source comparison, CADRE is non-inferior when
+the lower confidence
 bound of $U_S(\theta_{\mathrm{CADRE}})-U_S(\theta_{\mathrm{FT}})$ exceeds the
-precommitted $-0.01$ absolute nDCG@10 margin; the two parameter symbols denote
-the matched CADRE and full-FT checkpoints.
+precommitted $-0.01$ absolute nDCG@10 margin. We fixed this one-point margin
+before the replication as an operational tolerance for source loss, rather
+than selecting it from observed source or target outcomes; the two parameter
+symbols denote the matched CADRE and full-FT checkpoints. In table contrasts,
+\textit{pretrained} (pre) denotes the frozen initial checkpoint.
 
 \subsection{Experimental Setup}
 
-The primary panel holds the backbone, English triples, retrieval path,
-checkpoint rule, and seeds fixed wherever each method permits.
-Table~\ref{tab:hyperparameters} separates this shared contract from
-method-specific settings; replications and post-target boundaries are marked
-explicitly rather than pooled with confirmatory evidence.
+The primary panel fixes the backbone, English triples, retrieval path,
+checkpoint rule, and seeds where methods permit.
+Supplementary Table~S3 lists that shared contract and the method-specific
+settings; replications and post-target boundaries are marked explicitly rather
+than pooled with confirmatory evidence.
 
-\noindent\textbf{Backbone and retrieval.}\quad
+\smallskip
+\noindent\textbf{Backbone and optimization.}\quad
 The primary backbone is multilingual E5-base \cite{wang2024multie5}, pinned to
-a recorded revision. It mean-pools token states, $\ell_2$-normalizes query and
-document embeddings, and performs exact full-corpus dot-product retrieval.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{Primary optimization and method-specific hyperparameters.}
-  \label{tab:hyperparameters}
-  \input{tables/experimental_setup}
-\end{table*}
-
-\noindent\textbf{Optimization and checkpoint selection.}\quad
+a recorded revision. It mean-pools token states, $\ell_2$-normalizes both
+embedding roles, and performs exact full-corpus dot-product retrieval.
 Gradient-based rows use AdamW, a linear schedule with 10\% warmup, positive
 masking in the $B\times2B$ source matrix, and mixed precision. FiQA validation
-selected learning rate $10^{-6}$ and epoch 1 before target results were opened;
-seeds 1 and 2 inherit the seed-0 choice. Seed 0 retains the original four-epoch
-scheduler horizon, but all confirmatory rows report its epoch-1 checkpoint.
+selected the learning rate and epoch 1 before target results were opened, and
+seeds 1 and 2 inherit the seed-0 choice. Seed 0 keeps the original four-epoch
+scheduler horizon, but every confirmatory row reports its epoch-1 checkpoint.
 
 \smallskip
 \noindent\textbf{Replication scope.}\quad
-NF-Corpus uses E5-base, three seeds, the 14,166-update cap, and source-only
-learning-rate/epoch selection. FiQA-trained Harrier-OSS-v1-270M is a selected
-three-seed family replication using its native instruction, right padding, and
-last-token pooling. A seed-0 BGE-M3/Harrier MS
-MARCO matrix \cite{bajaj2016msmarco} and uniform target panels for
-E5-small/base/large, mContriever, BGE-M3, mGTE-base, and
-Qwen3-Embedding-0.6B are bounded post-target diagnostics, not multi-seed
-dominance evidence. The mGTE outputs were bound retrospectively to frozen
-checkpoint hashes without changing scores.
+NF-Corpus reuses E5-base, three seeds, the 14,166-update cap, and source-only
+selection; FiQA-trained Harrier-OSS-v1-270M is a three-seed family replication
+with its native instruction and last-token pooling. A seed-0 BGE-M3/Harrier
+MS MARCO matrix \cite{bajaj2016msmarco}, uniform panels for seven dense
+encoders, and the role and anchor-budget ablations are bounded post-target
+diagnostics; the mGTE outputs were bound retrospectively to frozen checkpoint
+hashes without changing any score.
 
 \smallskip
-\noindent\textbf{Scoring families.}\quad
-The learned-sparse analogue uses a multilingual sparse encoder released by
-OpenSearch.\footnote{\url{https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1}}
-It combines static-IDF lexical queries, multilingual MLM document expansion,
-and frozen masked-token retention. Jina-ColBERT-v2-64
-provides the native late-interaction boundary, scored with PyLate/PLAID MaxSim.
-Neither is a SPLADE reproduction, a compute-matched dense CADRE row, or a
-dense-objective reproduction
-\cite{geng2024sparse,jha2024jinacolbert}.
+\noindent\textbf{Scoring families and validation.}\quad
+OpenSearch's multilingual sparse
+encoder\footnote{\url{https://huggingface.co/opensearch-project/opensearch-neural-sparse-encoding-multilingual-v1}}
+gives a learned-sparse boundary, and Jina-ColBERT-v2-64 with PyLate/PLAID
+MaxSim a native late-interaction one; both keep their own retrieval contracts
+and are neither SPLADE reproductions nor dense CADRE matched in compute
+\cite{geng2024sparse,jha2024jinacolbert}. Every interval is rebuilt from paired
+per-query artifacts by a fail-closed validator that checks seeds, query IDs,
+languages, metric orientation, point estimates, and source digests.
+
+\section{Results and Analysis}
+\label{sec:results}
+
+We organize the evaluation around the four RQs.
 
 \smallskip
-\noindent\textbf{Post-target diagnostics.}\quad
-After freezing the primary panel, we registered two complete three-seed
-ablations without target-based selection. The role study holds 32 auxiliary
-examples per step fixed and compares document, query, and evenly split roles.
-The anchor-budget study holds role, loss weight, per-step work, and nested
-seed-0 pools fixed while comparing 250, 1,000, and 4,000 passages. Both reuse
-the four-epoch scheduler horizon and report epoch 1; they are exploratory and
-cannot replace document-only CADRE as the confirmatory intervention.
+\noindent\textbf{RQ1.} \textit{When does English-only adaptation satisfy the
+joint source-up\slash target-down functional-forgetting gate?}
 
 \smallskip
-\noindent\textbf{Artifact validation.}\quad
-Each interval is reconstructed from paired per-query artifacts by a
-fail-closed validator. Seed keys, query IDs, language sets, metric orientation,
-and recomputed point estimates must agree. Final JSON artifacts generate all
-reported macros and result tables, with source digests and completion markers
-checked before a result is admitted.
+\noindent\textbf{RQ2.} \textit{How does English-only adaptation affect
+same-language ranking and shared-pool cross-language retrieval?}
 
-\section{Results}
+\smallskip
+\noindent\textbf{RQ3.} \textit{How does CADRE shift the source--target
+trade-off relative to full FT and retention baselines?}
 
-We answer the four research questions in order. RQ1--RQ3 analyze the three-seed
-FiQA panel, while RQ4 tests the precommitted domain replication and bounded
-backbone and scoring-family diagnostics. Confirmatory intervals and
-descriptive post-target evidence remain distinguished throughout.
+\smallskip
+\noindent\textbf{RQ4.} \textit{How well do the diagnosed effects and CADRE
+generalize across source domains, backbones, and scoring contracts?}
 
-\subsection{RQ1: Conditions for functional forgetting}
+\smallskip
+Evidence carries one of three explicit tiers. The predeclared three-seed FiQA
+contrasts of RQ1--RQ3 are \emph{confirmatory}; the three-seed NF-Corpus run in
+RQ4 is a \emph{precommitted replication}; every result labelled
+\emph{post-target} or \emph{seed-0} is a \emph{diagnostic} that can delimit a
+claim but never extends one.
 
-\noindent\textbf{Forgetting depends on the update.}\quad
-Full FT on FiQA does \emph{not} establish functional forgetting: its source
-change is \FiqaNpSourceEst\ with CI \FiqaNpSourceCI, which crosses zero. We
-therefore treat its target movements as source-selected adaptation instability
-and task-axis evidence, not as a full-FT forgetting headline. In contrast,
-LoRA-64 and Freeze-10 have strictly positive FiQA source intervals and
-strictly negative Mr.TyDi intervals under hierarchical inference. They are
-the two confirmed source-up/target-down cells in Table~\ref{tab:primary}.
-Specifically, LoRA changes source nDCG by \FiqaLoraSourceEst\
-(\FiqaLoraSourceCI) and Mr.TyDi nDCG by \FiqaLoraMrtydiEst\
-(\FiqaLoraMrtydiCI); Freeze-10 changes them by \FiqaFreezeSourceEst\
-(\FiqaFreezeSourceCI) and \FiqaFreezeMrtydiEst\
-(\FiqaFreezeMrtydiCI), respectively.
-WiSE-FT has a supported source improvement, but its hierarchical Mr.TyDi
-interval \FiqaWiseMrtydiCI\ crosses zero; L2-SP, KD, LANCER, and CADRE do not pass the FiQA source
-gate. Thus forgetting exists within the frozen design, but it is neither
-inevitable nor synonymous with any target decline.
-In Table~\ref{tab:primary}, ``valid F'' denotes a supported source-up/target-down
-cell and ``unconf.'' a relevant interval crossing zero. Resource differences
-mean that the scores are not a global leaderboard.
+\subsection{RQ1: Functional-Forgetting Diagnosis}
+
+\noindent\textbf{Only LoRA-64 and freezing pass the FiQA gate.}\quad
+Full FT does \emph{not} establish functional forgetting: its source change is
+\FiqaNpSourceEst\ with CI \FiqaNpSourceCI, which crosses zero, so we treat its
+target movements as task-axis evidence under an unconfirmed source gain. LoRA-64
+and Freeze-10 are the two confirmed source-up/target-down cells: LoRA changes
+source and Mr.TyDi nDCG by \FiqaLoraSourceEst\ (\FiqaLoraSourceCI) and
+\FiqaLoraMrtydiEst\ (\FiqaLoraMrtydiCI), and Freeze-10 by
+\FiqaFreezeSourceEst\ (\FiqaFreezeSourceCI) and \FiqaFreezeMrtydiEst\
+(\FiqaFreezeMrtydiCI). WiSE-FT has a supported source improvement, but its
+Mr.TyDi interval \FiqaWiseMrtydiCI\ crosses zero; for full FT, L2-SP, KD,
+LANCER, and CADRE the source interval crosses zero, so their target changes are
+not classified as functional forgetting. Forgetting thus exists within the
+frozen design but is neither inevitable nor synonymous with any target decline.
+The Gate column of Table~\ref{tab:primary} records only this joint verdict.
+Because auxiliary contracts differ, the rows are controlled operating points
+rather than a global leaderboard.
 
 \begin{table*}[!ht]
   \centering
   \caption{Primary E5-base/FiQA scores (three-seed means).}
   \label{tab:primary}
-  \input{tables/primary_scores}
+  \TableBody{\input{tables/primary_scores}}
 \end{table*}
 
-\subsection{RQ2: Task-axis behaviour and the shared pool}
+\subsection{RQ2: Task-Axis Dissociation}
+\label{sec:rq2}
 
 \noindent\textbf{The same update reverses sign across axes.}\quad
-FiQA full FT decreases MIRACL by \FiqaNpMiraclEst\
-(\FiqaNpMiraclCI) and Mr.TyDi nDCG by \FiqaNpMrtydiEst\
-(\FiqaNpMrtydiCI); native MRR also decreases by \FiqaNpMrtydiMrrEst\
+FiQA full FT decreases MIRACL by \FiqaNpMiraclMag\
+(\FiqaNpMiraclCI) and Mr.TyDi nDCG by \FiqaNpMrtydiMag\
+(\FiqaNpMrtydiCI); native MRR also decreases by \FiqaNpMrtydiMrrMag\
 (\FiqaNpMrtydiMrrCI). Yet LAReQA all-pool mAP rises by
-\FiqaNpLareqaAllEst\ (\FiqaNpLareqaAllCI) and cross-only mAP rises by
-\FiqaNpLareqaCrossEst\ (\FiqaNpLareqaCrossCI). All five target intervals
+\FiqaNpLareqaAllMag\ (\FiqaNpLareqaAllCI) and cross-only mAP rises by
+\FiqaNpLareqaCrossMag\ (\FiqaNpLareqaCrossCI). All five target intervals
 exclude zero. Figure~\ref{fig:forest} exposes the sign reversal: an English
 update can weaken within-language rankings while improving competition across
 languages in a common pool. Accordingly, one benchmark cannot stand in for a
@@ -812,47 +840,39 @@ single latent multilingual capability.
 
 \smallskip
 \noindent\textbf{The macro pattern is not carried by one language.}\quad
-The descriptive decomposition in Table~\ref{tab:per-language} shows that full
-FT decreases MIRACL nDCG in all four languages and both Mr.TyDi metrics in all
+The per-language decomposition in supplementary Table~S5 shows full FT
+decreasing MIRACL nDCG in all four languages and both Mr.TyDi metrics in all
 three, whereas CADRE moves every one of those entries upward relative to full
-FT. Panel B shows the shared-pool split to be equally systematic but opposite
-across views: full FT raises LAReQA all-pool mAP in all 11 query languages,
-while CADRE lowers it in ten and raises cross-only mAP in all 11. These are descriptive effect-size
-checks, not 32 separately tested claims, but they rule out an interpretation
-driven by Yoruba, Swahili, or another single macro cell.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{Per-language changes in the primary panel (three-seed means).}
-  \label{tab:per-language}
-  \noindent\textbf{A. Same-language ranking}\par\smallskip
-  \input{tables/primary_language_samepool}
-  \par\smallskip
-  \noindent\textbf{B. Shared-pool LAReQA by query language}\par\smallskip
-  \input{tables/primary_language_lareqa}
-\end{table*}
+FT. The shared-pool split is equally systematic but opposite across views: full FT raises LAReQA all-pool mAP in all 11 query languages, while
+CADRE lowers it in ten and raises cross-only mAP in all 11. These are
+descriptive effect-size checks, not 32 separately tested claims, but they rule
+out an interpretation driven by Yoruba, Swahili, or one other macro cell.
 
 \smallskip
-\noindent\textbf{Candidate-pool diagnostics explain the apparent reversal.}\quad
+\noindent\textbf{Pool restrictions clarify the reversal.}\quad
 The reversal in Figure~\ref{fig:forest} is not a contradiction between two
 benchmarks; it is visible inside one benchmark when its candidate set is
 restricted. For each LAReQA query, relevant answer equivalents occur in
 multiple languages. The official metric ranks them in one shared candidate
 pool, while our diagnostics rerank after retaining candidates only inside or
 outside the query language.
-Table~\ref{tab:pool} reports both restrictions and the share of queries whose
+Supplementary Table~S12 reports both restrictions and the share of queries whose
 top-ranked candidate is in the query language. All 24 update cells, eight
 methods over three seeds, move the same four ways: all-pool mAP up,
 same-language mAP down, cross-language mAP up, and same-language top-1 share
-down. Full fine-tuning gains \PoolFtAllEst\ on the mixed pool while
-losing \PoolFtMonoEst\ on the same-language restriction, matching the MIRACL
-and Mr.TyDi direction, and gaining only \PoolFtCrossEst\ on the
+down. Full fine-tuning gains \PoolFtAllMag\ on the mixed pool while
+losing \PoolFtMonoMag\ on the same-language restriction, matching the MIRACL
+and Mr.TyDi direction, and gaining only \PoolFtCrossMag\ on the
 cross-language restriction. Its same-language top-1 share falls by
-\PoolFtSelfEst. Figure~\ref{fig:pool-example} illustrates how one reordering produces these
-three verdicts at once: its toy all/same/cross AP changes from
-$0.618/1.000/0.639$ to $0.679/0.500/1.000$. Across the 24 endpoints, the top-1-share change is
-strongly associated with the all-pool change at Pearson
-$r=\PoolBiasPearsonEst$ (Figure~\ref{fig:bias-scatter}). The
+\PoolFtSelfMag. A worked example (supplementary Figure~S2) shows how a single reordering can produce
+all three verdicts at once: its toy all/same/cross average precision moves from
+$0.618/1.000/0.639$ to $0.679/0.500/1.000$.
+
+\smallskip
+\noindent\textbf{Own-language preference tracks the aggregate.}\quad
+Across the 24 endpoints plotted in Figure~\ref{fig:bias-scatter}, the
+top-1-share change is strongly associated with the all-pool change at Pearson
+$r=\PoolBiasPearsonEst$. The
 association remains $r=\PoolBiasMethodMeanPearsonEst$ across the eight
 three-seed method means and $r=\PoolBiasWithinMethodPearsonEst$ after removing
 each method mean; leaving out any one method gives
@@ -865,28 +885,25 @@ is descriptive and was computed after the primary targets were opened; it
 explains the RQ2 sign pattern rather than adding a confirmatory claim or
 invalidating LAReQA's intended strong-alignment evaluation.
 
-\begin{figure}[!ht]
-  \centering
-  \input{figures/pool_example}
-  \caption{A valid toy reordering that raises all-pool and cross-language AP
-  while lowering same-language AP.}
-  \Description{A schematic with two rows of ranked candidate chips, before and
-  after the English update. In the before row a relevant Spanish answer is
-  first, followed by two non-relevant Spanish candidates, a non-relevant
-  German candidate, and relevant English, Arabic and Chinese answers. In the
-  after row a non-relevant Spanish candidate is first; the relevant English,
-  Arabic and Chinese answers move to ranks two through four; and the relevant
-  Spanish answer moves to rank five. Three lines below state that the all-pool
-  and cross-language views improve while the same-language view declines.}
-  \label{fig:pool-example}
-\end{figure}
+\smallskip
+\noindent\textbf{A calibration-only intervention reproduces the gain.}\quad
+To test this account causally, we add a constant offset $\delta$ to the score
+of every candidate written in the query's language, on frozen checkpoints.
+Neither restricted ranking can change, and none does: both restricted mAP
+values are identical at every offset. On the untouched pretrained checkpoint, an offset of
+$\delta=\CalibMatchDeltaEst$ cosine units already matches the full-FT all-pool
+gain of \CalibFtAllGainMag, and the best grid offset
+($\delta=\CalibBestDeltaEst$) raises all-pool mAP by \CalibBestAllGainMag.
+Conversely, shifting each fine-tuned checkpoint until its own-language top-1
+rate returns to the pretrained level removes \CalibShareFt\ of full FT's
+all-pool gain and \CalibShareMin--\CalibShareMax\ across all eight update
+methods. For full FT, most of the mixed-pool improvement is therefore a change
+in cross-language score calibration, and calibration accounts for at least a
+third of it under every method; the restricted views and native
+within-language benchmarks rightly do not reward that part. Because $\delta$ is
+read off the evaluation, this is a post-target probe of the metric, not a
+deployable method; Figure~\ref{fig:calibration} plots the offset curves.
 
-\begin{table}[!ht]
-  \centering
-  \caption{LAReQA candidate-pool diagnostics (three-seed means).}
-  \label{tab:pool}
-  \input{tables/lareqa_decomposition}
-\end{table}
 
 \begin{figure}[!ht]
   \centering
@@ -902,408 +919,389 @@ invalidating LAReQA's intended strong-alignment evaluation.
   \label{fig:bias-scatter}
 \end{figure}
 
+\begin{figure}[!ht]
+  \centering
+  \input{figures/calibration_offset}
+  \caption{LAReQA all-pool mAP when a constant $\delta$ is added to the scores of
+  own-language candidates on frozen checkpoints (full FT and CADRE: three-seed
+  means). Same- and cross-language mAP are identical at every $\delta$.}
+  \Description{A line chart with the own-language score offset delta on the
+  horizontal axis from minus 0.10 to plus 0.04 and LAReQA all-pool mAP on the
+  vertical axis from about 0.2 to 0.6. Three curves, for the pretrained
+  checkpoint, full fine-tuning, and CADRE, rise as delta becomes negative, peak
+  near minus 0.07 at about 0.61, and fall at positive offsets. A dotted vertical
+  line marks delta equal to zero, the unshifted scores, where full fine-tuning
+  is highest and pretrained lowest; near the peak CADRE is highest.}
+  \label{fig:calibration}
+\end{figure}
+
 \smallskip
 \noindent\textbf{The same aggregate also reorders untouched checkpoints.}\quad
 If the all-pool aggregate is sensitive to own-language preference, that
 sensitivity should be visible without any adaptation at all.
-Table~\ref{tab:pretrained-pool} evaluates five released multilingual encoders
-under one identical pool contract, the same 13,090 queries and 13,014
-candidates over eleven languages, with each backbone pinned to a released
-revision. The clearest pair is multilingual E5-base and mGTE-base. They score
-almost identically on the cross-language restriction, and E5-base is the
-better of the two on the same-language restriction, yet mGTE's official
-all-pool score is roughly half again as large. The largest visible contrast
-among these diagnostics is own-language top-1 share, $0.988$ against $0.567$.
-Across the five checkpoints,
-all-pool mAP has a strong negative descriptive correlation with that share
-($r=\PreBiasREst$). Its point correlation with same-language mAP is near zero
-($r=\PreMonoREst$), while the corresponding cross-language correlation is
-$r=\PreCrossREst$. These are only five observational points from checkpoints
-that differ in size, data, and pooling, so the correlations, especially the
-near-zero same-language estimate, are fragile and carry no significance or
-population claim. The concrete E5/mGTE crossing nevertheless shows that an
-all-pool ranking need not preserve a ranking under either candidate
-restriction.
-
-\begin{table}[!ht]
-  \centering
-  \caption{Five released encoders under one fixed LAReQA pool.}
-  \label{tab:pretrained-pool}
-  \input{tables/pretrained_pool}
-\end{table}
+Supplementary Table~S6 evaluates five released multilingual encoders under one
+identical pool contract, the same
+13,090 queries and 13,014 candidates over eleven languages, each backbone
+pinned to a released revision. The clearest pair is multilingual E5-base and
+mGTE-base: they score almost identically on the cross-language restriction,
+E5-base is the better of the two on the same-language restriction, yet mGTE's
+official all-pool score is roughly half again as large, and their own-language
+top-1 shares are $0.988$ against $0.567$. Across the five checkpoints, all-pool
+mAP correlates strongly and negatively with that share ($r=\PreBiasREst$),
+near zero with same-language mAP ($r=\PreMonoREst$), and at $r=\PreCrossREst$
+with cross-language mAP. Because the five checkpoints differ in size, data,
+and pooling, we interpret these correlations descriptively. The concrete
+E5/mGTE crossing establishes the model-level result: an all-pool ranking need
+not preserve the ranking under either candidate restriction.
 
 \smallskip
 \noindent\textbf{A saturated source diagnostic sharpens the distinction.}\quad
-The sharpest case comes from the predeclared NQ saturation control. This is a
-held-out pair-pool source diagnostic, not the official full-corpus NQ
-benchmark. The pretrained checkpoint already scores \NqSourceBaseAbs\
-nDCG@10 and full fine-tuning moves it by only \NqSourceEst. That update
-degrades both LAReQA restrictions, same-language by \NqMonoEst\ and
-cross-language by \NqCrossEst, and its own-language top-1 share falls by
-\NqSelfEst. The official all-pool score nevertheless reports \NqAllEst, a
-large improvement in mixed-language competition. Thus the all-pool metric can
-improve even when this saturated source probe and both restricted-pool
-evaluations supply no matching ranking gain.
+In the predeclared \textit{Natural Questions} (NQ) saturation control, a
+held-out pair-pool diagnostic rather than the official benchmark, the
+pretrained checkpoint already scores \NqSourceBaseAbs\ nDCG@10 and full
+fine-tuning moves it by only \NqSourceEst. That update lowers same- and
+cross-language mAP by \NqMonoMag\ and \NqCrossMag\ and own-language top-1
+share by \NqSelfMag, yet all-pool mAP reports \NqAllEst. The aggregate is not
+uniformly misleading: under the mild FiQA updates it moves
+\RegimeMildRatioMag\ times as far as the cross-language restriction, whereas
+under aggressive MS MARCO updates on four other backbones, where cross-language
+retrieval collapses, the ratio falls to \RegimeAggRatioMag\ and the aggregate
+follows the damage. It needs its restricted companions in the mild regime.
+These are seed-0 descriptive controls, not confirmatory forgetting cases.
 
-This does not make the aggregate uniformly misleading, and the boundary is
-worth stating precisely. It reflects both ranking within candidate subsets and
-their calibration in a joint score space, and their relative influence depends
-on how much the update changes the model. Under the mild FiQA updates of the
-primary panel, the aggregate moves \RegimeMildRatioEst\ times as far as the
-cross-language restriction. Under aggressive MS MARCO
-updates on four other backbones, where cross-language retrieval collapses
-outright, the ratio falls to \RegimeAggRatioEst\ and the aggregate simply
-follows the damage. The metric therefore needs its restricted-pool companions
-when the two views diverge in the mild FiQA-update regime studied here; it is
-still informative about its intended mixed-pool utility. These NQ and MS MARCO
-rows are seed-0 descriptive diagnostics under the predeclared control status
-of those collections, not confirmatory forgetting cases.
-
-\subsection{RQ3: The source--target frontier}
+\subsection{RQ3: Retention Trade-offs}
+\label{sec:rq3}
 
 \noindent\textbf{CADRE recovers several target axes at a bounded price.}\quad
 Relative to matched full FT, CADRE improves MIRACL by
-\FiqaMrtgtVsNpMiraclEst\ (\FiqaMrtgtVsNpMiraclCI). It improves LAReQA
-cross-only by \FiqaMrtgtVsNpLareqaCrossEst, with interval
-\FiqaMrtgtVsNpLareqaCrossCI. On Mr.TyDi, the nDCG change is
-\FiqaMrtgtVsNpMrtydiEst; its interval is \FiqaMrtgtVsNpMrtydiCI. These recoveries
-are not a universal win: LAReQA all-pool falls by
-\FiqaMrtgtVsNpLareqaAllEst\ (\FiqaMrtgtVsNpLareqaAllCI). The diagnostics in
-Table~\ref{tab:pool} show what that cell means. Relative to matched full FT,
+\FiqaMrtgtVsNpMiraclMag\ (\FiqaMrtgtVsNpMiraclCI), Mr.TyDi nDCG by
+\FiqaMrtgtVsNpMrtydiMag\ (\FiqaMrtgtVsNpMrtydiCI), and LAReQA cross-only by
+\FiqaMrtgtVsNpLareqaCrossMag\ (\FiqaMrtgtVsNpLareqaCrossCI). The improvement
+crosses on the shared-pool axis: LAReQA all-pool falls by \FiqaMrtgtVsNpLareqaAllMag\
+(\FiqaMrtgtVsNpLareqaAllCI). Supplementary Table~S12 shows what that cell means.
 CADRE's three-seed point estimate improves the same-language restriction by
-\PoolCadreMonoEst\ and the cross-language restriction by \PoolCadreCrossEst,
-while all-pool mAP falls. Its own-language top-1 share also changes by
+\PoolCadreMonoMag\ and the cross-language restriction by \PoolCadreCrossMag\
+while all-pool mAP falls, and its own-language top-1 share changes by
 \PoolCadreSelfEst. This crossing is consistent with the restricted candidate
 sets favoring CADRE while joint cross-language score calibration favors full
-fine-tuning; the restricted scores are not additive components of all-pool
-mAP. A practitioner should therefore choose the view matching the retrieval
-contract instead of treating one as a substitute for the others.
-Meanwhile the source
-advantage \FiqaMrtgtVsNpSourceEst\ (\FiqaMrtgtVsNpSourceCI) and native
+fine-tuning; the restricted scores are not additive components of all-pool mAP.
+The offset probe of RQ2 makes that price concrete: CADRE trails full FT by
+\CalibCadreMinusFtZeroMag\ at zero offset but leads by \CalibCadreMinusFtBestMag\
+(\CalibCadreMinusFtBestCI) at full FT's own best offset
+($\delta=\CalibCadreMinusFtBestDeltaEst$), an oracle post-target comparison
+showing the all-pool cost to be a calibration difference rather than a ranking
+deficit. A practitioner should therefore choose the view matching the retrieval contract
+instead of treating one as a substitute for the others.
+
+\smallskip
+\noindent\textbf{Comparator crossings expose a Pareto frontier.}\quad
+CADRE delivers the largest MIRACL recovery in the eight-method panel and lies
+on the three-point source/MIRACL Pareto frontier of supplementary Figure~S3. Its
+source advantage \FiqaMrtgtVsNpSourceEst\ (\FiqaMrtgtVsNpSourceCI) and native
 Mr.TyDi MRR advantage \FiqaMrtgtVsNpMrtydiMrrEst\
-(\FiqaMrtgtVsNpMrtydiMrrCI) are inconclusive. WiSE-FT obtains a larger
-supported FiQA gain; LANCER obtains the largest LAReQA point estimates but a
-negative Mr.TyDi change and no supported source gain. These crossings rule out a
-CADRE-dominance claim. Figure~\ref{fig:pareto} shows the shape of the
-evidence directly: three of the eight updates are non-dominated on the
-source/MIRACL plane, and CADRE is the one that buys the largest target
-recovery rather than the one that wins everywhere.
-Table~\ref{tab:mrtgt-comparators} makes the same restriction explicit across
-the source-update-matched comparator set: every cell is CADRE minus the listed
-comparator. The rows share English triples but not auxiliary data or compute.
-Parameter anchoring, low-rank capacity, layer freezing, checkpoint
+(\FiqaMrtgtVsNpMrtydiMrrCI) over full FT remain inconclusive. WiSE-FT instead
+prioritizes a supported FiQA gain, while LANCER reaches the largest LAReQA point
+estimates at the cost of a negative Mr.TyDi change and no supported source
+gain. The methods therefore trace a genuine frontier; CADRE contributes its
+target-recovery end rather than claiming one ranking across every axis.
+Table~\ref{tab:mrtgt-comparators} makes that limit explicit across the
+source-update-matched comparator set. The rows share English triples but not
+auxiliary data or compute. Parameter anchoring, low-rank capacity, layer freezing, checkpoint
 interpolation, function retention, parallel-text distillation, and
 language-correlation erasure occupy different points rather than a common
 ranking; auxiliary text and extra anchor/teacher passes are disclosed as
 resources, not credited as objective-level gains.
 
+\begin{table}[!ht]
+  \centering
+  \caption{CADRE $-$ comparator deltas after FiQA adaptation; positive values
+  favor CADRE (three-seed means).}
+  \label{tab:mrtgt-comparators}
+  \resizebox{\columnwidth}{!}{\input{tables/mrtgt_comparators}}
+\end{table}
+
+\smallskip
+\noindent\textbf{Capacity controls are close competitors by another route.}\quad
+Against LoRA-64, CADRE is level on MIRACL and Mr.TyDi and ahead on both LAReQA
+views; against Freeze-10 it leads on MIRACL but trails on both LAReQA views.
+Both buy their supported source gains with a confirmed Mr.TyDi decline (RQ1).
+They limit how far every function may move, whereas CADRE pins one function and
+leaves capacity free. Combined, they change little: LoRA-64 with CADRE differs
+from LoRA-64 alone only on cross-only mAP (\CrLoraCadreMinusLoraLareqaCrossEst,
+\CrLoraCadreMinusLoraLareqaCrossCI), so here the two routes reach the same
+region rather than adding up.
+
+\smallskip
+\noindent\textbf{The protected role and anchor count.}\quad
+In post-target three-seed diagnostics, replacing document-role retention with
+query-role retention at a matched budget lowers MIRACL by \RoleQueryMiraclMag\
+(\RoleQueryMiraclCI) and cross-only mAP by \RoleQueryLareqaCrossMag\
+(\RoleQueryLareqaCrossCI) while all-pool mAP rises by \RoleQueryLareqaAllMag\
+(\RoleQueryLareqaAllCI); splitting the budget across both roles also lowers
+MIRACL by \RoleBothMiraclMag\ (\RoleBothMiraclCI). The all-pool crossing is the
+RQ2 calibration effect again: query-role retention restores less of the
+own-language top-1 rate and is level on the same-language restriction
+(supplementary Table~S4).
+Anchor count barely matters: against 1,000 anchors, 250 and 4,000 change
+MIRACL by \BudgetSmallMiraclEst\ (\BudgetSmallMiraclCI) and
+\BudgetLargeMiraclEst\ (\BudgetLargeMiraclCI), so 1,000 is not a narrow
+optimum.
+
+\smallskip
+\noindent\textbf{The retention weight traces the frontier.}\quad
+Figure~\ref{fig:retention-frontier} sweeps $\lambda$ in a post-target
+three-seed diagnostic that leaves the frozen $\lambda=8$ untouched. From
+$\lambda=2$ to $\lambda=32$, MIRACL over full FT grows from
+\CrLamTwoMiraclEst\ to \CrLamThirtyTwoMiraclEst\ and cross-only mAP from
+\CrLamTwoLareqaCrossEst\ to \CrLamThirtyTwoLareqaCrossEst, while all-pool mAP
+moves from \CrLamTwoLareqaAllEst\ to \CrLamThirtyTwoLareqaAllEst\ and the
+source difference goes from \CrLamTwoSourceEst\ to
+\CrLamThirtyTwoSourceEst\ (\CrLamThirtyTwoSourceCI), each step monotone. The
+weight selects a point on one frontier, and the pilot value sits mid-curve
+rather than at a tuned optimum. Even the all-pool cost is calibration: at full
+FT's best offset every retention arm leads full FT on all-pool AP, from
+\CalibCrLamTwoMinusFtEst\ at $\lambda=2$ to \CalibCrLamThirtyTwoMinusFtEst\ at
+$\lambda=32$, with all intervals above zero.
+
+\smallskip
+\noindent\textbf{The distillation form moves the point, not the recovery.}\quad
+On the same anchors and budget, relative $\ell_2$ distillation on features
+taken before normalization matches CADRE (MIRACL difference
+\CrCadreMinusRltMiraclEst, \CrCadreMinusRltMiraclCI): constraining norms adds
+nothing beyond direction. Relational KD, which keeps only anchor--anchor
+similarities, recovers MIRACL by a similar amount (CADRE minus relational KD
+\CrCadreMinusRkdMiraclEst, \CrCadreMinusRkdMiraclCI) but trades all-pool mAP for
+a source gain of \CrRkdSourceMag\ (\CrRkdSourceCI) over full FT; against the
+pretrained checkpoint its source gain is supported (\GateCrRkdSourceEst,
+\GateCrRkdSourceCI) with no supported target decline, and no retention arm
+passes the forgetting gate. Preserving the
+document function on target-corpus text recovers within-language retrieval
+under every form tested; the form only moves the operating point.
+
+\smallskip
+\noindent\textbf{Query retention and anchor diversity.}\quad
+Adding query-role retention with its own budget on top of CADRE keeps the
+target recovery (MIRACL difference \CrCadreMinusDocqMiraclEst,
+\CrCadreMinusDocqMiraclCI; Mr.TyDi and cross-only intervals also span zero) at
+slightly lower all-pool mAP, and 4,000 anchors drawn from all 18 MIRACL
+languages match CADRE on MIRACL (\CrCadreMinusDiverseMiraclEst,
+\CrCadreMinusDiverseMiraclCI).
+
 \begin{figure}[!ht]
   \centering
-  \input{figures/pareto}
-  \caption{FiQA-source/MIRACL frontier for eight updates. Bars are 95\%
-  intervals; the dashed staircase marks the non-dominated set.}
-  \Description{A scatter plot with eight labelled points and error bars. The
-  horizontal axis is the change in FiQA nDCG at 10 and the vertical axis the
-  change in MIRACL-4 nDCG at 10. Full FT sits lowest, below zero on the
-  vertical axis. CADRE is highest on the vertical axis with a small horizontal
-  gain, WiSE-FT is furthest right, and LoRA-64 lies between them. A dashed
-  staircase connects CADRE, LoRA-64 and WiSE-FT as the non-dominated set.}
-  \label{fig:pareto}
+  \input{figures/retention_frontier}
+  \caption{Retention variants minus full FT after FiQA adaptation (three-seed
+  means, post-target; MIRACL and FiQA nDCG@10, LAReQA mAP; bars are
+  hierarchical 95\% intervals). Left: cosine weight
+  $\lambda$, with CADRE at 8. Right: relative $\ell_2$, relational KD (RKD),
+  document+query (D+Q), 18-language anchors (18L), and LoRA-64+CADRE (L+C).
+  Supplementary Table~S13 lists every value, including Mr.TyDi.}
+  \Description{A chart of differences from full fine-tuning. On the left, five
+  values of the cosine retention weight from 2 to 32 on the horizontal axis;
+  MIRACL, LAReQA cross-language mAP and FiQA source nDCG rise steadily with the
+  weight, staying above zero, while LAReQA all-pool mAP falls steadily below
+  zero. On the right, separated by a dashed line, five other retention forms
+  are shown as points: all improve MIRACL by about 0.015 to 0.018 and lower
+  all-pool mAP, relational KD and LoRA-64 plus CADRE the most, with the
+  highest source gains.}
+  \label{fig:retention-frontier}
 \end{figure}
 
-\begin{table*}[!ht]
-  \centering
-  \caption{CADRE against FiQA comparators (three-seed means).}
-  \label{tab:mrtgt-comparators}
-  \input{tables/mrtgt_comparators}
-\end{table*}
+\subsection{RQ4: Generalization Boundaries}
+
+RQ4 separates what replicates from what delimits. Only NF-Corpus is
+precommitted multi-seed evidence; the remaining rows are diagnostics that map
+where the account holds, including two failures that we report as design
+constraints rather than omit.
 
 \smallskip
-\noindent\textbf{The protected encoder role selects an operating point.}\quad
-At matched auxiliary examples, replacing document-role retention with
-query-role retention lowers MIRACL by \RoleQueryMiraclEst\
-(\RoleQueryMiraclCI) and LAReQA cross-only by \RoleQueryLareqaCrossEst\
-(\RoleQueryLareqaCrossCI), even though LAReQA all-pool rises by
-\RoleQueryLareqaAllEst\ (\RoleQueryLareqaAllCI). Splitting the same budget
-across both roles also lowers MIRACL by \RoleBothMiraclEst\
-(\RoleBothMiraclCI) and cross-only mAP by \RoleBothLareqaCrossEst\
-(\RoleBothLareqaCrossCI). Document-only retention is therefore not arbitrary
-for the indexed-document deployment contract. The apparent crossing, in which
-query-role retention wins on all-pool mAP while losing on both restrictions,
-is the same aggregate effect seen in RQ2 rather than a second phenomenon.
-Panel B of Table~\ref{tab:role} shows why: query-role retention restores less
-of the own-language top-1 rate than document-role retention. Together with its
-lower scores under both candidate restrictions, this pattern is consistent
-with cross-language calibration, rather than improved restricted-pool ranking,
-accounting for the all-pool crossing. Document-role retention is ahead on both
-restricted-pool axes.
-
-\smallskip
-\noindent\textbf{The tested anchor-count range is nearly flat.}\quad
-Relative to 1,000 anchors, 250 changes MIRACL by \BudgetSmallMiraclEst\
-(\BudgetSmallMiraclCI) and 4,000 by \BudgetLargeMiraclEst\
-(\BudgetLargeMiraclCI); source and Mr.TyDi intervals also cross zero. At a
-fixed 32 auxiliary examples per source step, a 16$\times$ larger support set
-gives no monotonic target recovery, so 1,000 is not a narrow optimum.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{CADRE role and anchor-budget diagnostics (three-seed means).}
-  \label{tab:role}
-  \label{tab:budget}
-  \noindent\textbf{A. Encoder role}\par\smallskip
-  \input{tables/role_ablation}
-  \par\smallskip
-  \noindent\textbf{B. Encoder role by candidate pool}\par\smallskip
-  \input{tables/role_pool}
-  \par\smallskip
-  \noindent\textbf{C. Anchor budget}\par\smallskip
-  \input{tables/anchor_budget}
-\end{table*}
-
-\subsection{RQ4: Replication and boundaries}
-
 \noindent\textbf{The joint gate replicates under a new source.}\quad
-NF-Corpus supplies the missing joint gate. Full FT improves source nDCG by
-\NfNpSourceEst\ (\NfNpSourceCI) while reducing Mr.TyDi nDCG by
-\NfNpMrtydiEst\ (\NfNpMrtydiCI) and native MRR by
-\NfNpMrtydiMrrEst\ (\NfNpMrtydiMrrCI). This is a precommitted valid
-functional-forgetting replication. CADRE differs from full FT on source by
-only \NfMrtgtVsNpSourceEst\ (\NfMrtgtVsNpSourceCI), satisfying the fixed
-$-0.01$ non-inferiority margin. It recovers MIRACL
+NF-Corpus supplies a clean full-FT joint gate. Full FT improves source nDCG by
+\NfNpSourceMag\ (\NfNpSourceCI) while reducing Mr.TyDi nDCG by
+\NfNpMrtydiMag\ (\NfNpMrtydiCI) and native MRR by
+\NfNpMrtydiMrrMag\ (\NfNpMrtydiMrrCI). This is a precommitted valid
+functional-forgetting replication. CADRE's source difference from full FT is
+only \NfMrtgtVsNpSourceEst\ (\NfMrtgtVsNpSourceCI), within the fixed $-0.01$
+non-inferiority margin. It recovers MIRACL
 (\NfMrtgtVsNpMiraclEst, \NfMrtgtVsNpMiraclCI), LAReQA cross-only
 (\NfMrtgtVsNpLareqaCrossEst, \NfMrtgtVsNpLareqaCrossCI), Mr.TyDi nDCG@10
 (\NfMrtgtVsNpMrtydiEst, \NfMrtgtVsNpMrtydiCI), and Mr.TyDi MRR@100
 (\NfMrtgtVsNpMrtydiMrrEst, \NfMrtgtVsNpMrtydiMrrCI). Unlike FiQA, NF-Corpus
-full FT does not improve LAReQA cross-only,
-again showing that the preferred operating point is source- and axis-dependent.
-The added WiSE-FT and L2-SP rows preserve essentially the same source gain and
-partially recover targets, but both retain supported negative Mr.TyDi changes
-relative to pretrained. The three retention rows occupy nearby but crossing
-points: CADRE's Mr.TyDi advantages are inconclusive, it improves cross-only
-mAP over WiSE-FT, and trails L2-SP slightly on that axis. The domain
-replication therefore supports a retention frontier rather than a CADRE
-leaderboard.
-In Table~\ref{tab:nf}, superscripts on the first two rows mark hierarchical
-intervals excluding zero; the portable WiSE-FT and L2-SP rows are completed
-three-seed point contrasts against full FT.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{NF-Corpus replication and portable comparators (three-seed means).}
-  \label{tab:nf}
-  \input{tables/nf_replication}
-\end{table*}
+full FT does not improve LAReQA cross-only, again showing the preferred
+operating point to be source- and axis-dependent. The portable WiSE-FT and
+L2-SP rows occupy nearby but crossing points: CADRE improves cross-only mAP
+over WiSE-FT, L2-SP is slightly ahead on that axis, and the Mr.TyDi differences
+are inconclusive (supplementary Table~S9). The domain replication therefore places CADRE as a
+source-noninferior target-recovery option alongside crossing WiSE-FT and L2-SP
+operating points.
 
 \smallskip
-\noindent\textbf{Drift tracks damage without proving mechanism.}\quad
-On held-out unlabeled MIRACL passages disjoint from CADRE anchors, document
-drift correlates with MIRACL damage at Pearson $r=\DriftPearsonEst$ and
-Spearman $\rho=\DriftSpearmanEst$ after centering by language within E5-base,
-and leave-one-method-out correlations stay positive. Frozen-function drift is
-thus a useful label-free monitor, not a causal explanation.
+\noindent\textbf{Drift provides a label-free damage indicator.}\quad
+On held-out MIRACL passages disjoint from CADRE anchors, language-centered
+document drift tracks MIRACL damage (Pearson $r=\DriftPearsonEst$, Spearman
+$\rho=\DriftSpearmanEst$), and leave-one-method-out correlations stay
+positive: a label-free monitor, not a causal explanation.
 
 \smallskip
-\noindent\textbf{Little adaptation produces little forgetting.}\quad
-FiQA-trained Harrier is a negative stopping-gate result: full FT changes
-source nDCG by \HarrierNpSourceEst\ (\HarrierNpSourceCI), and target changes
-are correspondingly very small. An English update that learns little need not
-produce meaningful forgetting. This null is a boundary on generality, not a
-reason to tune Harrier further. Table~\ref{tab:generality} places this null
-beside the precommitted NF-Corpus replication. All four rows use three seeds;
-values are hierarchical nDCG@10 deltas except LAReQA cross-only mAP.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{Three-seed domain and backbone boundaries.}
-  \label{tab:generality}
-  \input{tables/generality}
-\end{table*}
+\noindent\textbf{Harrier supplies a weak-update boundary.}\quad
+FiQA-trained Harrier changes source nDCG by \HarrierNpSourceEst\
+(\HarrierNpSourceCI) with small target changes: exposure to an English update
+that barely changes the retrieval function need not produce forgetting.
 
 \smallskip
-\noindent\textbf{Encoder breadth supports recovery, but not one universal
-frontier.}\quad
-Across the five uniform MS MARCO encoder settings, full FT improves the source
-point estimate and degrades MIRACL, LAReQA cross-only, and native Mr.TyDi MRR
-in every row. CADRE recovers MIRACL and Mr.TyDi in all five, but recovers
-cross-only mAP only for E5-small/base/large, further reducing it for
-mContriever and BGE-M3. The matched BGE matrix makes the crossing concrete:
-CADRE versus full FT changes MIRACL by \BgeMrtgtVsFtMiraclEst\
-(\BgeMrtgtVsFtMiraclCI) and Mr.TyDi MRR by
-\BgeMrtgtVsFtMrtydiMrrEst\ (\BgeMrtgtVsFtMrtydiMrrCI), but LAReQA cross-only
-by \BgeMrtgtVsFtLareqaCrossEst\ (\BgeMrtgtVsFtLareqaCrossCI); WiSE-FT and
-L2-SP preserve several BGE/Harrier shared-pool axes better than CADRE. The
-audited mGTE row adds paired-query intervals: full FT changes source/MIRACL by
-\GteFtSourceEst\ (\GteFtSourceCI) and \GteFtMiraclEst\ (\GteFtMiraclCI), while
-CADRE leaves source unresolved at \GteMrtgtSourceEst\ (\GteMrtgtSourceCI) and
-recovers MIRACL by \GteMrtgtMiraclEst\ (\GteMrtgtMiraclCI). Its smaller
-cross-only recovery does not restore the pretrained level, again separating
-same-language recovery from shared-pool alignment.
+\noindent\textbf{Dense-backbone recovery is axis-dependent.}\quad
+Across five seed-0 MS MARCO encoder settings under a uniform contract, full FT
+raises the source point estimate and degrades MIRACL, cross-only mAP, and
+native Mr.TyDi MRR in every row. CADRE recovers MIRACL and Mr.TyDi in all five,
+but cross-only mAP only for the three E5 sizes. The matched BGE matrix makes
+the axis dependence explicit: against full FT, CADRE changes MIRACL by
+\BgeMrtgtVsFtMiraclEst\ (\BgeMrtgtVsFtMiraclCI) but cross-only mAP by
+\BgeMrtgtVsFtLareqaCrossEst\ (\BgeMrtgtVsFtLareqaCrossCI), and the audited
+mGTE row in supplementary Table~S8 shows the same split.
 
 \smallskip
 \noindent\textbf{The source-up/target-down pattern crosses the dense--sparse
 scoring boundary.}\quad
 In the seed-0 learned-sparse analogue, full FT raises held-out English nDCG by
-\SparseFtSourceEst\ (\SparseFtSourceCI) but lowers MIRACL-4 by
-\SparseFtMiraclEst\ (\SparseFtMiraclCI). Frozen token-feature retention then
-recovers \SparseRetentionMiraclEst\ (\SparseRetentionMiraclCI) on MIRACL while
+\SparseFtSourceMag\ (\SparseFtSourceCI) but lowers MIRACL-4 by
+\SparseFtMiraclMag\ (\SparseFtMiraclCI). Frozen token-feature retention then
+recovers \SparseRetentionMiraclMag\ (\SparseRetentionMiraclCI) on MIRACL while
 changing source nDCG by only \SparseRetentionSourceEst\
 (\SparseRetentionSourceCI). Its retention representation and step schedule
 differ from dense CADRE, so this is a scoring-family boundary rather than
 objective-level dominance or a SPLADE reproduction.
 
 \smallskip
-\noindent\textbf{Architecture transfer is conditional.}\quad
+\noindent\textbf{Retention must match the scorer.}\quad
 Qwen full FT gives a seed-0 source-up/target-down case: source nDCG changes by
 \QwenFtSourceEst\ (\QwenFtSourceCI) and MIRACL by \QwenFtMiraclEst\
 (\QwenFtMiraclCI), yet CADRE leaves source utility nearly unchanged while
-worsening all three target axes in Table~\ref{tab:breadth}. Native late
-interaction gives a different counterexample: Jina-ColBERT-v2-64 full FT fails
-the source gate at \ColbertFtSourceEst\ (\ColbertFtSourceCI), and its
+worsening all three target axes. Native late interaction gives a complementary
+boundary: Jina-ColBERT-v2-64 full FT has an unconfirmed source change of
+\ColbertFtSourceEst\ (\ColbertFtSourceCI), and its
 token-feature retention analogue changes source and MIRACL-4 by
 \ColbertRetentionSourceEst\ (\ColbertRetentionSourceCI) and
 \ColbertRetentionMiraclEst\ (\ColbertRetentionMiraclCI). These one-seed
-boundaries do not refute retention in general; they show that neither pooled
-cosine retention nor token-feature matching transfers unchanged across scoring
-architectures.
-Table~\ref{tab:architecture} collects these post-target seed-0 boundaries.
-Superscripts mark paired-query intervals excluding zero; unmarked uniform
-encoder rows are point diagnostics, and N/A lies outside the planned protocol.
-
-\begin{table*}[!ht]
-  \centering
-  \caption{Seed-0 architecture and scoring-family boundaries.}
-  \label{tab:architecture}
-  \label{tab:breadth}
-  \noindent\textbf{A. Matched method matrix}\par\smallskip
-  \input{tables/architecture_matrix}
-  \par\smallskip
-  \noindent\textbf{B. Backbone and scoring-family breadth}\par\smallskip
-  \input{tables/breadth_boundaries}
-\end{table*}
+boundaries identify architecture-specific retention contracts: pooled cosine
+retention and token-feature matching must be revalidated when pooling or
+scoring changes.
+Supplementary Tables~S8 and S10 give these post-target seed-0 boundaries in
+full, together with the matched BGE-M3/Harrier method matrix.
 
 \section{Discussion}
-\label{sec:analysis}
 
 The evidence shifts the deployment question from whether one multilingual
 score changes to which retrieval utility should be preserved under a given
 candidate pool and scoring contract.
 
+\smallskip
 \noindent\textbf{Candidate pools expose distinct retrieval utilities.}\quad
-The clearest lesson is not that benchmarks disagree, or that mixed-pool
-evaluation is invalid, but that the candidate set defines the retrieval task.
+The lesson is not that benchmarks disagree or mixed-pool evaluation is
+invalid, but that the candidate set defines the retrieval task.
 A shared multilingual pool tests joint cross-language score calibration as
 well as relevance ordering; a restricted pool tests ranking after one source
 of competition is removed. English adaptation moves these views in opposite
-directions. Across 24 endpoints, the all-pool change is strongly associated
-with the own-language top-1-rate change ($r=\PoolBiasPearsonEst$), and the
-method-mean, within-method, and leave-one-method-out checks preserve that
-association. This remains descriptive rather than causal. The
-cross-checkpoint panel supplies a complementary, weaker observational warning
-with no adaptation at all. Practitioners should report the official all-pool
-metric together with both restricted-pool scores and own-language top-1 rate,
-all computable from the same scored candidate set. More generally,
-``multilingual performance'' should be treated as a vector of
-retrieval functions, with native metrics and candidate-pool structure stated
-explicitly. The per-language panel shows that this structure is repeated
-rather than produced by one outlier language: CADRE improves all four MIRACL,
-all six Mr.TyDi language/metric cells, and all 11 LAReQA cross-only cells
-while reducing ten of 11 LAReQA all-pool cells.
+directions, consistently enough across update endpoints, query languages, and
+untouched checkpoints that the pattern cannot be attributed to one method or
+one outlier language, though the evidence stays descriptive rather than causal.
+The deliberately descriptive cross-checkpoint panel is especially revealing:
+it needs no adaptation at all for an all-pool ranking to disagree with both
+restricted-pool rankings.
+Practitioners should therefore report the official all-pool metric together
+with both restricted-pool scores and the own-language top-1 rate, all
+computable from the same scored candidate set. More generally, ``multilingual
+performance'' should be treated as a vector of retrieval functions, with native
+metrics and candidate-pool structure stated explicitly. The offset probe moves
+this account from association to intervention: calibration alone shifts the
+all-pool score further than the English update does, at zero change in either
+restricted ranking.
 
 \smallskip
-\noindent\textbf{Forgetting is controllable, but retention is not free.}\quad
-CADRE establishes that the English loss does not uniquely determine the
-source--target operating point: preserving a frozen document function recovers
-several target axes and remains source-noninferior in the NF-Corpus case.
-However, LAReQA all-pool and the comparator crossings expose the price of that
-control. The useful object is therefore a source--target frontier, not a
-single winner. Cosine retention is one intervention on that frontier, rather
-than a complete account of query drift, norms, token interactions, or local
-rank changes.
+\noindent\textbf{Retention moves a constrained frontier.}\quad
+The English loss does not fix the source--target operating point: preserving a
+frozen document function recovers several target axes, its weight moves the
+point along one frontier, and its all-pool deficit to full FT is a
+calibration difference. Query
+drift, norms, and token interactions define complementary mechanisms; moving
+part of a fixed budget to the query role lowers MIRACL and cross-language mAP,
+whereas query retention with its own budget keeps the recovery (RQ3).
 
 \smallskip
-\noindent\textbf{Corpus and language anchors are distinct controls.}\quad
-The post-target $2\times2$ diagnostic in Table~\ref{tab:anchor-factorial}
-suggests that anchor corpus can matter independently of anchor language.
-Relative to anchors matched to the MIRACL corpus and languages, changing only
-the corpus moves MIRACL by \AnchorMiraclCorpusEst\ (\AnchorMiraclCorpusCI),
-whereas changing only the anchor language moves it by
-\AnchorMiraclLanguageEst\ (\AnchorMiraclLanguageCI); the source response to
-the language change is \AnchorSourceLanguageEst\ (\AnchorSourceLanguageCI).
-Because these contrasts were registered after FiQA targets were observed, they
-motivate a design hypothesis rather than extending the confirmatory claim:
-useful anchors may need to cover target corpora, not merely target language
-identities.
-Table~\ref{tab:anchor-factorial} reports hierarchical three-seed effects at
-matched pool size and auxiliary compute; superscripts mark intervals excluding
-zero.
+\noindent\textbf{Anchors need the served corpus, not the target languages.}\quad
+The post-target $2\times2$ diagnostic of supplementary Table~S11 crosses anchor language
+(target or English) with anchor corpus (MIRACL or FLORES). Averaged over
+corpora, target-language anchors are better on no axis: MIRACL moves by
+\AnchorMiraclLanguageEst\ (\AnchorMiraclLanguageCI), while English anchors
+raise the source score by \AnchorSourceLanguageMag\ (\AnchorSourceLanguageCI)
+and both LAReQA views. Averaged over languages, MIRACL-corpus anchors raise
+MIRACL by \AnchorMiraclCorpusMag\ (\AnchorMiraclCorpusCI). Registered after
+FiQA targets were observed, these three-seed contrasts are a design hypothesis
+rather than a confirmatory claim, but together with the 18-language pool of
+RQ3 they relax CADRE's main requirement: unlabeled passages resembling the
+served documents, in any language, appear to suffice.
 
-\begin{table*}[!ht]
-  \centering
-  \caption{Three-seed anchor-language/corpus factorial.}
-  \label{tab:anchor-factorial}
-  \input{tables/anchor_factorial}
-\end{table*}
-
-
+\smallskip
 \noindent\textbf{Deployment should optimize a constrained frontier.}\quad
-The clean full-FT gate comes from NF-Corpus, while FiQA supplies confirmed
-LoRA and freezing cases and Harrier a weak-update null, so update magnitude,
-source domain, and evaluator axis are part of the claim rather than nuisance
-variation. CADRE needs target-corpus passages and is unavailable when target
-text cannot be accessed, though the 250--4,000 curve suggests large anchor
-pools are unnecessary. A deployment should choose among supported operating
-points using its own traffic, access, and per-language costs rather than
-transfer one aggregate ranking unchanged.
+Update magnitude, source domain, and evaluator axis are part of the claim
+rather than nuisance variation: the clean full-FT gate comes from NF-Corpus,
+FiQA supplies the confirmed LoRA and freezing cases, and Harrier defines the
+weak-update boundary. CADRE's one requirement is unlabeled passages resembling the
+served documents. The $2\times2$ above suggests they need not be in the target
+languages, and a deployed retriever's own index supplies them, so no query log
+or judgment is needed; only a cold start without any in-domain text is
+excluded. Within that setting, the
+250--4,000 curve suggests that a small sample suffices. A deployment should choose among supported operating points using
+its own traffic, access, and per-language costs rather than transfer one
+aggregate ranking unchanged.
 
 \smallskip
 \noindent\textbf{Transfer requires contract-specific validation.}\quad
-The Qwen and ColBERT counterexamples, seed-0 breadth, controlled 192-token
-length, and covered language set delimit how far the present effect sizes
-travel. The dense analyses use sentence-pooled minibatch cosine constraints
-rather than global isometry, do not isolate token-level interaction changes,
-and add trainable-anchor and frozen-teacher passes; the learned-sparse result
-is a one-seed token-feature analogue rather than a method ranking. These
-boundaries give a design rule: revalidate the protected representation
-whenever the pooling or scoring function changes.
+The Qwen and ColBERT boundaries, seed-0 breadth, 192-token length, and covered
+languages delimit how far the present effect sizes travel. Together they give a
+design rule: revalidate the protected representation whenever the pooling or
+scoring function changes.
 
 \section{Conclusion}
 
-English-only relevance adaptation does not induce one uniform multilingual
-effect. Under a strict paired gate, forgetting is observable but conditional.
-Candidate-pool diagnostics show why apparently conflicting results can both be
-valid: mixed-pool strong alignment can improve while one, or even both,
-restricted-pool utilities decline. CADRE shows that label-free target-aware
-retention can recover several target axes while remaining source-noninferior
-in the confirmed NF-Corpus case, yet it is neither
-target-data-free nor universally preferable, and the Qwen and native
-late-interaction counterexamples bound its scope. Multilingual retrievers
+English-only relevance adaptation has no single multilingual effect: under a
+strict paired gate, forgetting is observable but conditional, and the
+candidate pool decides which effect an audit sees, with much of the mixed-pool
+gain being score calibration. Preserving the document function on unlabeled
+in-domain text moves the resulting frontier, and CADRE stays
+source-noninferior in the confirmed NF-Corpus case. Multilingual retrievers
 should be audited after adaptation with native metrics, candidate-pool
 diagnostics, per-language effects, and explicit source--target trade-offs.
 
-\FloatBarrier
-\section{Ethical Considerations}
+\section*{Ethical Considerations}
 
 Preserving retrieval quality in underrepresented languages can broaden access
-to useful information, but benchmark averages do not imply equal benefit
-across language communities. MIRACL, Mr.TyDi, and LAReQA cover unequal
-domains, scripts, dialects, and relevance needs; optimizing their macro means
-can conceal harms to individual languages. A retained retriever can also more
-effectively surface harmful, low-quality, privacy-sensitive, or culturally
-inappropriate content. Retention should therefore accompany content-quality,
-safety, and per-language audits rather than be treated as an intrinsic good.
+to information, but benchmark averages do not imply equal benefit across
+language communities. MIRACL, Mr.TyDi, and LAReQA cover unequal domains,
+scripts, dialects, and relevance needs, so optimizing their macro means can
+conceal harms to individual languages. A retained retriever also surfaces
+harmful, privacy-sensitive, or culturally inappropriate content more
+effectively. Retention therefore belongs alongside content-quality and
+per-language audits rather than being treated as an intrinsic good.
 
-CADRE uses unlabeled public benchmark passages, and auxiliary baselines use
-FLORES or translated/parallel resources. Deployments must verify corpus
+Our central result also carries a reporting risk. Because a shared-pool
+aggregate can rise while both restricted-pool utilities fall, an update that
+degrades the service a language community receives can still be reported, in
+good faith, as an improvement. That is a reason to publish the diagnostics
+rather than withhold them: the same scored candidate set yields the
+restricted-pool scores and the own-language top-1 rate, so the fuller picture
+costs no extra evaluation.
+
+CADRE uses unlabeled public benchmark passages and auxiliary baselines use
+FLORES or translated and parallel resources, so deployments must verify
 licenses, consent expectations, and privacy constraints for their own anchor
-text; translated data may introduce cultural or semantic distortions. Our
-study makes no claim of human-subject approval beyond the governance of the
-public datasets. Multi-seed, multi-corpus, and multi-backbone evaluation has
-nontrivial energy and hardware cost. Reusing frozen teachers, restricting the
-architecture matrix, and evaluating parameter-efficient interventions reduce
-some cost, but do not eliminate it. Finally, an axis-aware audit makes trade-offs
-visible; deciding which trade-off is acceptable requires affected-language
-stakeholders and deployment-specific evidence, not only aggregate IR metrics.
+text, and translated data may introduce cultural distortion. No human subjects
+were involved. Multi-seed, multi-backbone evaluation carries real energy cost
+that frozen teachers and parameter-efficient rows reduce without removing, so
+we release the audited panel for reuse rather than recomputation. Finally, our
+Swahili, Telugu, Bengali, and Yoruba results were produced without input from
+speakers of those languages: an axis-aware audit only makes the trade-offs
+visible, and deciding which is acceptable needs those stakeholders, which is
+why we report per-language effects.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

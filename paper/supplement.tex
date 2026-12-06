@@ -1,0 +1,457 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+% Same figure palette as the main paper.
+\definecolor{seriesone}{HTML}{2A78D6}
+\definecolor{seriestwo}{HTML}{EB6834}
+\definecolor{seriesthree}{HTML}{1BAF7A}
+\definecolor{inkprimary}{HTML}{0B0B0B}
+\definecolor{inksecondary}{HTML}{52514E}
+\definecolor{inkmuted}{HTML}{8A8983}
+\definecolor{gridline}{HTML}{DEDDD6}
+\definecolor{surfacetint}{HTML}{F2F1EC}
+
+% Same table rhythm as the main paper.
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 3pt}
+
+% The supplement is almost all wide tables and has no page limit.  Letting
+% several column-spanning floats share a page top keeps each table on or next
+% to the page that introduces it, instead of one table per page.
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\setcounter{totalnumber}{6}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.70}
+
+% Extra separation between stacked panels of one table: the lower panel and
+% its label drop 2mm clear of the panel above.
+\newcommand{\PanelGap}{\par\smallskip\vspace{2mm}}
+
+% Table body plus a note wrapped to exactly the body's own width.  \TableBody
+% typesets the tabular and remembers how wide it came out; \TableNote then sets
+% its minipage to that width, so the note tracks the table instead of spilling
+% out to the full column or text width.
+\newsavebox{\tablebodybox}
+\newlength{\tablenotewidth}
+\newcommand{\TableBody}[1]{\sbox{\tablebodybox}{#1}\usebox{\tablebodybox}}
+\newcommand{\TableNote}[1]{%
+  \par\smallskip
+  \begingroup
+  \setlength{\tablenotewidth}{\linewidth}%
+  \ifdim\wd\tablebodybox>0pt \setlength{\tablenotewidth}{\wd\tablebodybox}\fi
+  \begin{minipage}{\tablenotewidth}
+    \footnotesize
+    \setlength{\leftskip}{0pt}%
+    \setlength{\rightskip}{0pt}%
+    \setlength{\parfillskip}{0pt plus 1fil}%
+    \noindent #1
+  \end{minipage}%
+  \endgroup
+}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Final supplement, distributed with the code repository: no ACM rights block,
+%% reference format, CCS block, author block, running headers, or folios.
+\setcopyright{none}
+\settopmatter{printacmref=false,printccs=false,printfolios=false}
+\renewcommand{\footnotetextcopyrightpermission}[1]{}
+
+\input{tables/result_macros}
+\input{tables/camera_ready_macros}
+
+\title[Supplementary Material: English-Only Adaptation Splits Retrieval Axes]{Supplementary
+Material for\\
+English-Only Adaptation Splits Monolingual and Cross-Lingual Retrieval:
+Task-Axis Dissociation and Retention Trade-offs}
+
+
+\raggedbottom
+\begin{document}
+
+\maketitle
+\pagestyle{empty}
+\thispagestyle{empty}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{section}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\setcounter{equation}{0}
+
+\noindent This supplement provides dataset and hyperparameter tabulations,
+metric definitions, and full post-target diagnostic panels for
+\textit{Cosine-Anchored Document REtention} (CADRE).
+Section, table, and equation numbers are prefixed with \textit{S}; all macros
+come from the same audited artifact snapshot as the main paper. Method labels
+use \textit{Fine-Tuning} (FT), \textit{Low-Rank Adaptation} (LoRA), and
+\textit{Knowledge Distillation} (KD).
+
+\section{Dataset Slices}
+\label{sec:supp-data}
+
+Table~\ref{tab:supp-data-stats} reports the splits and language slices used in
+our experiments, with update or anchor counts where applicable. The MIRACL and
+Mr.TyDi corpus counts sum their language-specific collections; LAReQA instead
+reuses one shared candidate pool for every query language. ``Target language''
+means unseen during the labeled English update, not unseen during multilingual
+pretraining. The primary slices are MIRACL-4 (sw, te, bn, yo) and Mr.TyDi-3
+(sw, te, bn); the bounded breadth panel expands them to MIRACL-11 (sw, te, bn,
+yo, fi, id, hi, ko, ar, ru, fa) and Mr.TyDi-10 (sw, te, bn, fi, id, ar, ru,
+ko, ja, th). Together with LAReQA-11, their evaluation union contains 20
+languages.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Statistics of the evaluated dataset slices.}
+  \label{tab:supp-data-stats}
+  \input{tables/dataset_statistics}
+\end{table*}
+
+\section{Metric Definitions}
+\label{sec:supp-metrics}
+
+For query set $Q$, let $C_q$ be the scored candidate set, $R_q\subseteq C_q$
+the judged-relevant set, and $y_{qr}$ the binary relevance of the item at rank
+$r$. These are the standard definitions
+\cite{jarvelin2002ndcg,manning2008ir}, restated here to fix the conventions we
+use.
+
+\smallskip
+\noindent\textbf{Rank-sensitive effectiveness.}\quad
+The \textit{normalized Discounted Cumulative Gain} (nDCG) at graded relevance
+$g_{qr}$ and rank $r$ divides by the \textit{Ideal Discounted Cumulative Gain}
+(IDCG), the same numerator evaluated on the ideal ordering of query $q$:
+\begin{equation}
+\mathrm{nDCG}@k(q)=
+\frac{\sum_{r=1}^{k}(2^{g_{qr}}-1)/\log_2(r+1)}
+{\mathrm{IDCG}@k(q)},
+\label{eq:supp-ndcg}
+\end{equation}
+FiQA, NF-Corpus, and MIRACL use nDCG@10.
+
+\smallskip
+\noindent\textbf{Average precision, reciprocal rank, and recall.}\quad
+Precision at rank $r$, \textit{Average Precision} (AP), and \textit{mean
+Average Precision} (mAP) are
+\begin{equation}
+\begin{aligned}
+P_q(r)&=\frac{1}{r}\sum_{j=1}^{r}y_{qj},\\
+\mathrm{AP}(q)&=\frac{1}{|R_q|}
+\sum_{r=1}^{|C_q|}P_q(r)y_{qr},\\
+\mathrm{mAP}&=\frac{1}{|Q|}\sum_{q\in Q}\mathrm{AP}(q).
+\end{aligned}
+\label{eq:supp-map}
+\end{equation}
+Let $r_q^\star=\min\{r:y_{qr}=1\}$, with $r_q^\star=\infty$ when no relevant
+item is retrieved. At cutoff $K$, the \textit{Mean Reciprocal Rank} (MRR) and
+recall are
+\begin{equation}
+\begin{aligned}
+\mathrm{MRR}@K
+&=\frac{1}{|Q|}\sum_{q\in Q}
+\frac{\mathbf{1}[r_q^\star\le K]}{r_q^\star},\\
+\mathrm{Recall}@K
+&=\frac{1}{|Q|}\sum_{q\in Q}
+\frac{\sum_{r=1}^{K}y_{qr}}{|R_q|}.
+\end{aligned}
+\label{eq:supp-mrr}
+\end{equation}
+The reciprocal-rank contribution is zero when no relevant item appears by $K$.
+Mr.TyDi uses its native MRR@100 and Recall@100, plus nDCG@10 as a
+cross-collection sensitivity measure. Let $M_l$ be the query-averaged metric
+for language $l$; MIRACL and Mr.TyDi report the unweighted language
+macro-average $|\mathcal{L}|^{-1}\sum_{l\in\mathcal{L}}M_l$.
+
+\smallskip
+Table~\ref{tab:supp-mrtydi-recall} reports the native Recall@100 values required
+by the frozen evaluator contract. Adapted rows are three-seed means; the
+pretrained row is the shared initialization.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Mr.TyDi-3 native Recall@100.}
+  \label{tab:supp-mrtydi-recall}
+  \input{tables/mrtydi_recall}
+\end{table}
+
+\section{Optimization and Method Settings}
+\label{sec:supp-setup}
+
+Table~\ref{tab:supp-hyperparameters} separates the shared training contract
+from method-specific settings. Every trainable FiQA row shares the common
+block; the method block lists each baseline coefficient named in Section~4.2
+of the main paper, where full FT is the matched adaptation endpoint that the
+other rows are compared against.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Primary optimization and method-specific hyperparameters.}
+  \label{tab:supp-hyperparameters}
+  \input{tables/experimental_setup}
+\end{table*}
+
+\section{CADRE Role and Anchor-Budget Diagnostics}
+\label{sec:supp-role}
+
+Table~\ref{tab:supp-role} gives the full three-seed panels behind the role and
+anchor-budget findings reported in Section~5.3 of the main paper. Both
+ablations were registered after the primary panel was frozen, without
+target-based selection, and are interpreted as post-target design diagnostics.
+For compact table headers, we write \textit{LAReQA all-pool} (LA-all) and
+\textit{LAReQA cross-language-restricted} (LA-cross).
+Panel A holds the auxiliary budget
+fixed at 32 examples per source step and varies which encoder role is retained;
+Panel B repeats the LAReQA candidate-pool decomposition for those rows; Panel C
+holds role, loss weight, per-step work, and nested seed-0 pools fixed while
+varying the anchor pool over 250, 1,000, and 4,000 passages. Both reuse the
+four-epoch scheduler horizon and report the epoch-1 checkpoint.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{CADRE role and anchor-budget diagnostics (three-seed means).}
+  \label{tab:supp-role}
+  \noindent\textbf{A. Encoder role}\par\smallskip
+  \input{tables/role_ablation}
+  \PanelGap
+  \noindent\textbf{B. Encoder role by candidate pool}\par\smallskip
+  \input{tables/role_pool}
+  \PanelGap
+  \noindent\textbf{C. Anchor budget}\par\smallskip
+  \input{tables/anchor_budget}
+\end{table*}
+
+\section{Per-Language Decomposition of the Primary Panel}
+
+The main paper's macro effects are not carried by one language. The table
+reports three-seed mean changes for every MIRACL, Mr.TyDi, and LAReQA query
+language; these are descriptive effect-size checks, not separately tested
+claims.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Per-language changes in the primary panel (three-seed means).}
+  \label{tab:per-language}
+  \noindent\textbf{A. Same-language ranking}\par\smallskip
+  \input{tables/primary_language_samepool}
+  \PanelGap
+  \noindent\textbf{B. Shared-pool LAReQA by query language}\par\smallskip
+  \input{tables/primary_language_lareqa}
+\end{table}
+
+\section{Own-Language Score-Offset Probe}
+
+The main paper's causal calibration probe adds a constant $\delta$ to the
+score of every LAReQA candidate written in the query's language, on frozen
+checkpoints. Ranks inside the same-language pool shift together and the
+cross-language pool contains no shifted candidate, so both restricted mAP
+values are identical at every $\delta$; only the official all-pool score and
+the own-language top-1 rate move. Curves average the three seeds of full FT
+and CADRE on a 0.005 grid. Negative offsets weaken own-language preference: the frozen
+pretrained checkpoint gains more all-pool mAP from calibration alone than from
+the English update, and CADRE overtakes full FT even at the offset that is
+best for full FT. The offset is read off the evaluation, so these curves
+diagnose the metric rather than propose a method.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/calibration_offset}
+  \caption{LAReQA all-pool mAP under a constant own-language score offset
+  $\delta$; same- and cross-language mAP are unchanged at every point.}
+  \Description{A line chart with the own-language score offset on the
+  horizontal axis from minus 0.10 to plus 0.04 and LAReQA all-pool mAP on the
+  vertical axis. Three curves, for the pretrained checkpoint, full fine-tuning
+  and CADRE, all rise as the offset becomes negative, peak near minus 0.07, and
+  fall at positive offsets. At zero, full fine-tuning is highest and pretrained
+  lowest; near the peak, CADRE is highest.}
+  \label{fig:calibration-offset}
+\end{figure}
+
+\section{Worked Candidate-Pool Example and Source--Target Frontier}
+\label{sec:supp-figs}
+
+Figure~\ref{fig:pool-example} is the worked reordering referred to in
+Section~5.2 of the main paper: one valid permutation of a LAReQA candidate list
+that simultaneously raises all-pool and cross-language average precision while
+lowering same-language average precision. Figure~\ref{fig:pareto} plots the
+source/MIRACL frontier discussed in Section~5.3, with the non-dominated set
+marked.
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/pool_example}
+  \caption{A valid toy reordering that raises all-pool and cross-language AP
+  while lowering same-language AP.}
+  \Description{A schematic with two rows of ranked candidate chips, before and
+  after the English update. In the before row a relevant Spanish answer is
+  first, followed by two non-relevant Spanish candidates, a non-relevant
+  German candidate, and relevant English, Arabic and Chinese answers. In the
+  after row a non-relevant Spanish candidate is first; the relevant English,
+  Arabic and Chinese answers move to ranks two through four; and the relevant
+  Spanish answer moves to rank five. Three lines below state that the all-pool
+  and cross-language views improve while the same-language view declines.}
+  \label{fig:pool-example}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \input{figures/pareto}
+  \caption{FiQA-source/MIRACL frontier for eight updates. Bars are 95\%
+  intervals; the dashed staircase marks the non-dominated set.}
+  \Description{A scatter plot with eight labelled points and error bars. The
+  horizontal axis is the change in FiQA nDCG at 10 and the vertical axis the
+  change in MIRACL-4 nDCG at 10. Full FT sits lowest, below zero on the
+  vertical axis. CADRE is highest on the vertical axis with a small horizontal
+  gain, WiSE-FT is furthest right, and LoRA-64 lies between them. A dashed
+  staircase connects CADRE, LoRA-64 and WiSE-FT as the non-dominated set.}
+  \label{fig:pareto}
+\end{figure}
+
+\section{Pretrained Checkpoints Under One Fixed Pool}
+\label{sec:supp-pretrained}
+
+Table~\ref{tab:supp-pretrained-pool} evaluates five released multilingual
+encoders under the identical LAReQA pool contract used in Section~5.2 of the
+main paper. The checkpoints differ in size, data, and pooling, so the
+correlations quoted there are interpreted descriptively. The main paper uses the concrete
+E5-base/mGTE-base rank crossing, rather than those correlations, as evidence
+that the aggregate and restricted pools can disagree.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Five released encoders under one fixed LAReQA pool.}
+  \label{tab:supp-pretrained-pool}
+  \input{tables/pretrained_pool}
+\end{table}
+
+\section{Domain, Backbone, and Scoring-Family Boundaries}
+\label{sec:supp-boundaries}
+
+Table~\ref{tab:supp-generality} places the FiQA-trained Harrier weak-update
+boundary beside the precommitted NF-Corpus replication discussed in Section~5.4 of
+the main paper; all four rows use three seeds, and values are hierarchical
+nDCG@10 deltas except LAReQA cross-only mAP. Table~\ref{tab:supp-breadth} gives
+the full seed-0 breadth panel: the uniform MS MARCO encoder settings, the
+learned-sparse analogue, and the native late-interaction boundary. Superscripts
+mark paired-query intervals excluding zero; unmarked uniform encoder rows are
+point diagnostics rather than multi-seed dominance evidence. Table~\ref{tab:nf}
+lists the NF-Corpus contrasts with the portable WiSE-FT and L2-SP comparators.
+In contrast labels, \textit{pretrained} (pre) denotes the frozen initial
+checkpoint.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Three-seed domain and backbone boundaries.}
+  \label{tab:supp-generality}
+  \input{tables/generality}
+\end{table*}
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Seed-0 backbone and scoring-family boundaries.}
+  \label{tab:supp-breadth}
+  \TableBody{\input{tables/breadth_boundaries}}
+  \TableNote{\textit{Not Applicable} (N/A) marks a metric outside a boundary's planned protocol: the
+  learned-sparse and late-interaction rows were scored only on the English
+  source and MIRACL-4; LAReQA and Mr.TyDi are outside their planned scope.}
+\end{table*}
+
+\begin{table*}[!ht]
+  \centering
+  \caption{NF-Corpus replication and portable comparators (three-seed means;
+  superscripts mark hierarchical intervals excluding zero, first two rows).}
+  \label{tab:nf}
+  \input{tables/nf_replication}
+\end{table*}
+
+\section{Matched Architecture Method Matrix}
+\label{sec:supp-architecture-sec}
+
+Table~\ref{tab:supp-architecture} reports the seed-0 matched method matrix on
+BGE-M3 and Harrier discussed in Section~5.4 of the main paper. It compares
+CADRE with portable parameter-space regularizers and exposes axis-specific
+crossings, including shared-pool axes on which WiSE-FT or L2-SP is stronger.
+Superscripts mark paired-query intervals excluding zero; as one-seed
+post-target diagnostics, the rows delimit transfer rather than rank methods
+universally.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Seed-0 matched architecture method matrix.}
+  \label{tab:supp-architecture}
+  \input{tables/architecture_matrix}
+\end{table*}
+
+\section{Anchor Language and Corpus Factorial}
+\label{sec:supp-factorial}
+
+Table~\ref{tab:supp-anchor-factorial} reports the post-target $2\times2$
+diagnostic discussed in Section~6 of the main paper, at matched pool size and
+auxiliary compute. Superscripts mark hierarchical three-seed intervals
+excluding zero. Registered after FiQA targets were observed, these contrasts
+provide hypothesis-generating evidence about anchor design and remain separate
+from the confirmatory gate.
+
+\begin{table*}[!ht]
+  \centering
+  \caption{Three-seed anchor-language/corpus factorial.}
+  \label{tab:supp-anchor-factorial}
+  \input{tables/anchor_factorial}
+\end{table*}
+
+\section{LAReQA Candidate-Pool Diagnostics}
+\label{sec:supp-pool}
+
+Table~\ref{tab:supp-pool} gives, for every update method of the primary FiQA
+panel, the change in official all-pool mAP, in mAP after restricting candidates
+to the query language or to the other languages, and in the share of queries
+whose top-ranked candidate is in the query language (Section~5.2 of the main
+paper). The restrictions are separate rerankings, not additive parts of the
+all-pool score.
+
+\begin{table}[!ht]
+  \centering
+  \caption{LAReQA candidate-pool diagnostics (three-seed means; changes from
+  the pretrained checkpoint).}
+  \label{tab:supp-pool}
+  \input{tables/lareqa_decomposition}
+\end{table}
+
+\section{Retention Variants}
+\label{sec:supp-retention}
+
+Table~\ref{tab:supp-retention} lists every value plotted in the main paper's
+retention-frontier figure (Section~5.3), including Mr.TyDi. All rows are
+post-target three-seed diagnostics against matched full FT; superscripts mark
+hierarchical 95\% intervals excluding zero, and the $\lambda=8$ row is CADRE.
+
+\begin{table}[!ht]
+  \centering
+  \caption{Retention variants minus full FT after FiQA adaptation (three-seed
+  means).}
+  \label{tab:supp-retention}
+  \resizebox{\columnwidth}{!}{\input{tables/retention_variants}}
+\end{table}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -6,13 +6,13 @@
 \textbf{Method} & \textbf{nDCG} & \textbf{nDCG} & \textbf{all mAP} & \textbf{cross mAP} & \textbf{nDCG} & \textbf{MRR} & \textbf{Gate} \\
 \midrule
 Pretrained & 0.379 & 0.745 & 0.393 & 0.603 & 0.781 & 0.751 & reference \\
-Full FT & 0.381 & 0.736 & 0.447 & 0.608 & 0.764 & 0.738 & axis dissoc. \\
-CADRE (ours) & 0.385 & 0.754 & 0.434 & 0.617 & 0.773 & 0.743 & trade-off \\
-WiSE-FT~\cite{wortsman2022wiseft} & 0.400 & 0.748 & 0.418 & 0.614 & 0.775 & 0.743 & target inconcl. \\
-L2-SP~\cite{li2018l2sp} & 0.388 & 0.745 & 0.446 & 0.616 & 0.768 & 0.740 & source unconf. \\
-LoRA-64~\cite{hu2022lora} & 0.389 & 0.753 & 0.417 & 0.613 & 0.772 & 0.743 & valid F \\
-Freeze-10 & 0.392 & 0.747 & 0.451 & 0.623 & 0.770 & 0.739 & valid F \\
-Multilingual KD~\cite{reimers2020mkd} & 0.385 & 0.742 & 0.450 & 0.613 & 0.764 & 0.735 & source unconf. \\
-LANCER~\cite{huang2024lancer} & 0.383 & 0.740 & 0.508 & 0.629 & 0.761 & 0.732 & source unconf. \\
+Full FT & 0.381 & 0.736 & 0.447 & 0.608 & 0.764 & 0.738 & source CI spans 0 \\
+CADRE (ours) & 0.385 & 0.754 & 0.434 & 0.617 & 0.773 & 0.743 & source CI spans 0 \\
+WiSE-FT~\cite{wortsman2022wiseft} & 0.400 & 0.748 & 0.418 & 0.614 & 0.775 & 0.743 & target CI spans 0 \\
+L2-SP~\cite{li2018l2sp} & 0.388 & 0.745 & 0.446 & 0.616 & 0.768 & 0.740 & source CI spans 0 \\
+LoRA-64~\cite{hu2022lora} & 0.389 & 0.753 & 0.417 & 0.613 & 0.772 & 0.743 & passes \\
+Freeze-10 & 0.392 & 0.747 & 0.451 & 0.623 & 0.770 & 0.739 & passes \\
+Multilingual KD~\cite{reimers2020mkd} & 0.385 & 0.742 & 0.450 & 0.613 & 0.764 & 0.735 & source CI spans 0 \\
+LANCER~\cite{huang2024lancer} & 0.383 & 0.740 & 0.508 & 0.629 & 0.761 & 0.732 & source CI spans 0 \\
 \bottomrule
 \end{tabular}

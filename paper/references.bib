@@ -668,3 +668,60 @@ keywords = {Dense retrieval, multiliingual retrieval}
     ISBN = "979-8-89176-251-0",
     abstract = "Modern QA systems entail retrieval-augmented generation (RAG) for accurate and trustworthy responses. However, the inherent gap between user queries and relevant documents hinders precise matching. We introduce QAEncoder, a training-free approach to bridge this gap. Specifically, QAEncoder estimates the expectation of potential queries in the embedding space as a robust surrogate for the document embedding, and attaches document fingerprints to effectively distinguish these embeddings. Extensive experiments across diverse datasets, languages, and embedding models confirmed QAEncoder{'}s alignment capability, which offers a simple-yet-effective solution with zero additional index storage, retrieval latency, training costs, or catastrophic forgetting and hallucination issues. The repository is publicly available at \url{https://github.com/IAAR-Shanghai/QAEncoder}."
 }
+
+% =====================================================================
+% Added 2026-08-25 for the trimmed Metrics subsection: standard textbook
+% definitions of the retrieval measures moved to the supplement.
+% =====================================================================
+
+
+@article{jarvelin2002ndcg,
+author = {J{\"a}rvelin, Kalervo and Kek{\"a}l{\"a}inen, Jaana},
+title = {{Cumulated gain-based evaluation of IR techniques}},
+year = {2002},
+issue_date = {October 2002},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+volume = {20},
+number = {4},
+issn = {1046-8188},
+url = {https://doi.org/10.1145/582415.582418},
+doi = {10.1145/582415.582418},
+abstract = {Modern large retrieval environments tend to overwhelm their users by their large output. Since all documents are not of equal relevance to their users, highly relevant documents should be identified and ranked first for presentation. In order to develop IR techniques in this direction, it is necessary to develop evaluation approaches and methods that credit IR methods for their ability to retrieve highly relevant documents. This can be done by extending traditional evaluation methods, that is, recall and precision based on binary relevance judgments, to graded relevance judgments. Alternatively, novel measures based on graded relevance judgments may be developed. This article proposes several novel measures that compute the cumulative gain the user obtains by examining the retrieval result up to a given ranked position. The first one accumulates the relevance scores of retrieved documents along the ranked result list. The second one is similar but applies a discount factor to the relevance scores in order to devaluate late-retrieved documents. The third one computes the relative-to-the-ideal performance of IR techniques, based on the cumulative gain they are able to yield. These novel measures are defined and discussed and their use is demonstrated in a case study using TREC data: sample system run results for 20 queries in TREC-7. As a relevance base we used novel graded relevance judgments on a four-point scale. The test results indicate that the proposed measures credit IR methods for their ability to retrieve highly relevant documents and allow testing of statistical significance of effectiveness differences. The graphs based on the measures also provide insight into the performance IR techniques and allow interpretation, for example, from the user point of view.},
+journal = {ACM Trans. Inf. Syst.},
+month = oct,
+pages = {422–446},
+numpages = {25},
+keywords = {cumulated gain, Graded relevance judgments}
+}
+
+
+
+@book{manning2008ir, place={Cambridge}, title={{Introduction to Information Retrieval}}, publisher={Cambridge University Press}, author={Manning, Christopher D. and Raghavan, Prabhakar and Schütze, Hinrich}, year={2008}}
+@article{li2018lwf,
+    title = {{Learning without Forgetting}},
+    author = {Li, Zhizhong and Hoiem, Derek},
+    journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+    volume = {40},
+    number = {12},
+    pages = {2935--2947},
+    year = {2018},
+    doi = {10.1109/TPAMI.2017.2773081}
+}
+
+@inproceedings{romero2015fitnets,
+    title = {{FitNets: Hints for Thin Deep Nets}},
+    author = {Romero, Adriana and Ballas, Nicolas and Kahou, Samira Ebrahimi and Chassang, Antoine and Gatta, Carlo and Bengio, Yoshua},
+    booktitle = {Proceedings of the 3rd International Conference on Learning Representations (ICLR)},
+    year = {2015},
+    url = {https://arxiv.org/abs/1412.6550}
+}
+
+@inproceedings{park2019rkd,
+    title = {{Relational Knowledge Distillation}},
+    author = {Park, Wonpyo and Kim, Dongju and Lu, Yan and Cho, Minsu},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    pages = {3967--3976},
+    year = {2019},
+    doi = {10.1109/CVPR.2019.00409}
+}

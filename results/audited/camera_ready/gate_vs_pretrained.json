@@ -1,0 +1,412 @@
+{
+  "classification": "post-acceptance post-target gate screen",
+  "arms": {
+    "np": {
+      "source_ndcg10": {
+        "estimate": 0.0016831014747341877,
+        "hierarchical_ci95": [
+          -0.014356843867773415,
+          0.01760612107414134
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": -0.009609966621265818,
+        "hierarchical_ci95": [
+          -0.018501707904590096,
+          -0.0009428320716215235
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.054033033720910506,
+        "hierarchical_ci95": [
+          0.05205157063185712,
+          0.05593143304276405
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.0052294043990428725,
+        "hierarchical_ci95": [
+          0.00313475925504674,
+          0.007249979195896479
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.01688958923913536,
+        "hierarchical_ci95": [
+          -0.026919333092268533,
+          -0.00684079994742726
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.013042036596155788,
+        "hierarchical_ci95": [
+          -0.024483827720690292,
+          -0.001420108478809483
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "miracl4_ndcg10",
+          "mrtydi3_ndcg10",
+          "mrtydi3_mrr100"
+        ],
+        "passes_gate": false
+      }
+    },
+    "document": {
+      "source_ndcg10": {
+        "estimate": 0.005339173939453151,
+        "hierarchical_ci95": [
+          -0.009993116467986436,
+          0.02079261690282821
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.008248333037025535,
+        "hierarchical_ci95": [
+          0.0013898256296532494,
+          0.015372439976276412
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.04036479457858715,
+        "hierarchical_ci95": [
+          0.03896328213301812,
+          0.04174657294581817
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.014057166592527712,
+        "hierarchical_ci95": [
+          0.01254207501698768,
+          0.015524552446582124
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.00795042327667125,
+        "hierarchical_ci95": [
+          -0.015444498435846986,
+          -0.00032669994401507744
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.007665939972859075,
+        "hierarchical_ci95": [
+          -0.017715046226393787,
+          0.002220314504252755
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "mrtydi3_ndcg10"
+        ],
+        "passes_gate": false
+      }
+    },
+    "lam2": {
+      "source_ndcg10": {
+        "estimate": 0.0015944527798739676,
+        "hierarchical_ci95": [
+          -0.014129531544928475,
+          0.017510870196238957
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": -0.0007968688939430567,
+        "hierarchical_ci95": [
+          -0.008176214515219741,
+          0.006594177191085057
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.045998357017553,
+        "hierarchical_ci95": [
+          0.04425231112919508,
+          0.04781686968193615
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.010194727416251777,
+        "hierarchical_ci95": [
+          0.00848002580630415,
+          0.011902828205702385
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.012024268720303675,
+        "hierarchical_ci95": [
+          -0.020517205725761198,
+          -0.003698938115296541
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.011724961842657578,
+        "hierarchical_ci95": [
+          -0.022390267480384154,
+          -0.0015610004401051876
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "mrtydi3_ndcg10",
+          "mrtydi3_mrr100"
+        ],
+        "passes_gate": false
+      }
+    },
+    "lam4": {
+      "source_ndcg10": {
+        "estimate": 0.0016936729331551656,
+        "hierarchical_ci95": [
+          -0.013782626910242408,
+          0.01746370485443732
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.003804901724088684,
+        "hierarchical_ci95": [
+          -0.0029232727829648373,
+          0.010703727549143118
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.042997590862653604,
+        "hierarchical_ci95": [
+          0.041328461918907246,
+          0.04479753998407376
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.012120093291954497,
+        "hierarchical_ci95": [
+          0.0104091637377601,
+          0.013793674048329351
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.008055692206637755,
+        "hierarchical_ci95": [
+          -0.016094490232915294,
+          -6.708833960933389e-05
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.007075355272505791,
+        "hierarchical_ci95": [
+          -0.01718042096010256,
+          0.0028259974565720655
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "mrtydi3_ndcg10"
+        ],
+        "passes_gate": false
+      }
+    },
+    "lam16": {
+      "source_ndcg10": {
+        "estimate": 0.006921881698483096,
+        "hierarchical_ci95": [
+          -0.008309657013460137,
+          0.021696091292801666
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.009774883737690872,
+        "hierarchical_ci95": [
+          0.0025873875323229214,
+          0.017117553234131805
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.03805515978098985,
+        "hierarchical_ci95": [
+          0.03682125962036241,
+          0.039322455318663005
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.015553714083183639,
+        "hierarchical_ci95": [
+          0.014153630407078005,
+          0.016911179945281064
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.008189176077444552,
+        "hierarchical_ci95": [
+          -0.015530845687083199,
+          -0.0010340309648600614
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.009338646505238085,
+        "hierarchical_ci95": [
+          -0.018962123332893422,
+          0.00013954392047924816
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "mrtydi3_ndcg10"
+        ],
+        "passes_gate": false
+      }
+    },
+    "lam32": {
+      "source_ndcg10": {
+        "estimate": 0.00875252570557061,
+        "hierarchical_ci95": [
+          -0.005875059796008601,
+          0.02341235951510817
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.01094109119466772,
+        "hierarchical_ci95": [
+          0.00324826555177199,
+          0.018805520983339746
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.03626333222402584,
+        "hierarchical_ci95": [
+          0.03507957049152608,
+          0.037432749430111566
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.016936747219523738,
+        "hierarchical_ci95": [
+          0.015601478570662256,
+          0.018224198843907982
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.005858089384648135,
+        "hierarchical_ci95": [
+          -0.012912700845896848,
+          0.0009101525887357363
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.006656363935560703,
+        "hierarchical_ci95": [
+          -0.016555286534268347,
+          0.002759126115207028
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [],
+        "passes_gate": false
+      }
+    },
+    "rl2": {
+      "source_ndcg10": {
+        "estimate": 0.004195566602891492,
+        "hierarchical_ci95": [
+          -0.010683172838287795,
+          0.01913032844152231
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.0064313057802761345,
+        "hierarchical_ci95": [
+          -0.0007577016382526529,
+          0.013771225895888346
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.039929014830662114,
+        "hierarchical_ci95": [
+          0.03848883560024231,
+          0.041360424540215
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.012929277799684181,
+        "hierarchical_ci95": [
+          0.011343518411570906,
+          0.01449760925898174
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.00765059270634647,
+        "hierarchical_ci95": [
+          -0.014838599656630803,
+          -0.0006169104414258115
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.006848157363102553,
+        "hierarchical_ci95": [
+          -0.016154987752853903,
+          0.0024583195565731253
+        ]
+      },
+      "verdict": {
+        "source_up": false,
+        "targets_down": [
+          "mrtydi3_ndcg10"
+        ],
+        "passes_gate": false
+      }
+    },
+    "rkd": {
+      "source_ndcg10": {
+        "estimate": 0.014622224221714797,
+        "hierarchical_ci95": [
+          0.00182690746270948,
+          0.02768160269369621
+        ]
+      },
+      "miracl4_ndcg10": {
+        "estimate": 0.005538290468673903,
+        "hierarchical_ci95": [
+          -0.0008773870851052208,
+          0.012074089923151036
+        ]
+      },
+      "lareqa_map_all": {
+        "estimate": 0.026164399519142536,
+        "hierarchical_ci95": [
+          0.02514590787698133,
+          0.0271115147830724
+        ]
+      },
+      "lareqa_map_cross": {
+        "estimate": 0.010738348744498713,
+        "hierarchical_ci95": [
+          0.009501450827865498,
+          0.01186371053746302
+        ]
+      },
+      "mrtydi3_ndcg10": {
+        "estimate": -0.0050111286098515105,
+        "hierarchical_ci95": [
+          -0.010486024068246832,
+          0.00031167360892801234
+        ]
+      },
+      "mrtydi3_mrr100": {
+        "estimate": -0.003356974672400511,
+        "hierarchical_ci95": [
+          -0.010470943869279858,
+          0.0038441675668211372
+        ]
+      },
+      "verdict": {
+        "source_up": true,
+        "targets_down": [],
+        "passes_gate": false
+      }
+    }
+  }
+}

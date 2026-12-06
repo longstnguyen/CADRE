@@ -1,8 +1,11 @@
-# CADRE: anonymous reproducibility artifact
+# CADRE: code, audited results, and supplementary material
 
-This is the anonymous artifact for **English-Only Adaptation Splits Monolingual and Cross-Lingual Retrieval: Task-Axis Dissociation and Retention Trade-offs**.
+This repository accompanies **English-Only Adaptation Splits Monolingual and Cross-Lingual Retrieval: Task-Axis Dissociation and Retention Trade-offs** by Long S. T. Nguyen, in *Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)*, Hong Kong, China. DOI: [10.1145/3862322.3863662](https://doi.org/10.1145/3862322.3863662).
 
-It contains the exact dense-retrieval training and evaluation implementation, the locked experimental contract, compact audited results, and the anonymous paper source. Model checkpoints, benchmark caches, raw datasets, per-query outputs, and machine-specific launch files are deliberately omitted to keep the artifact small and free of identifying or operational data.
+- **Paper (camera-ready):** [`paper/main.pdf`](paper/main.pdf)
+- **Supplementary material:** [`paper/supplement.pdf`](paper/supplement.pdf). The paper cites it as "supplementary Table S#", "Figure S#", or "Section S#" (Sections S1-S13, Tables S1-S13, Figures S1-S3).
+
+The repository contains the dense-retrieval training and evaluation implementation, the locked experimental contract, compact audited results, and the LaTeX source of the paper and supplement. Model checkpoints, benchmark caches, raw datasets, per-query outputs, and machine-specific launch files are omitted to keep it small.
 
 ## What is CADRE?
 
@@ -20,9 +23,10 @@ The confirmatory configuration uses `lambda=8`, 1,000 unlabeled passages in Swah
 - `scripts/`: source preparation/training/selection, source and multilingual evaluation, WiSE-FT construction, and statistical analyses.
 - `configs/fiqa_paper_lock.json`: frozen headline contract and hashes.
 - `data/fiqa_train_hardneg_ids.json`: the exact source-only ID triples used by the paper.
-- `results/results_snapshot.json`: compact snapshot of 598 audited paper values and their provenance.
+- `results/results_snapshot.json`: compact snapshot of the 916 audited values behind every number in the paper and supplement, with provenance.
 - `results/audited/`: headline paired/hierarchical analyses, drift analysis, and method-matrix summary.
-- `paper/`: anonymous LaTeX source, generated tables/figures, bibliography, and the current compiled manuscript.
+- `results/audited/camera_ready/`: the camera-ready post-target diagnostics (retention-weight sweep, other retention forms, gate screen, and the own-language score-offset probe).
+- `paper/`: LaTeX source of the paper (`main.tex`) and supplement (`supplement.tex`), generated tables/figures, bibliography, and both compiled PDFs.
 - `PROTOCOL.md`: evidence tiers, leakage controls, model selection, and method accounting.
 
 ## Install and smoke test
@@ -104,15 +108,45 @@ LANCER:           --lancer COEFFICIENT --concept_batch_size 256
 
 WiSE-FT checkpoints are constructed from a full-fine-tuning checkpoint with `fiqa_make_wiseft.py` and selected only on the source validation split with `fiqa_select_wiseft.py`. Auxiliary-data methods are identified separately in the protocol because they do not share CADRE's unlabeled-anchor information budget.
 
+## Camera-ready retention diagnostics
+
+The camera-ready version adds post-target diagnostics that leave the frozen CADRE operating point (`lambda=8`) unchanged. They use the CADRE command above with these switches:
+
+```text
+cosine weight sweep:      --preserve 2 | 4 | 16 | 32
+relative L2 (pre-norm):   --preserve 4 --preserve_loss relative_l2
+relational KD:            --preserve 8 --preserve_loss relational
+document + query budgets: --preserve 8 --preserve_roles both_full
+18-language anchors:      --preserve 8 --anchor_kind miracl_all18 --anchor_cap 4000
+LoRA-64 + CADRE:          --preserve 8 --lora 64 --combine_lora_retention
+```
+
+The own-language score-offset probe needs no training: on a frozen checkpoint it adds a constant to the score of every LAReQA candidate written in the query's language, which leaves both restricted rankings unchanged. Its summaries are in `results/audited/camera_ready/`.
+
 ## Rebuild the paper
 
 The checked-in tables and figures are compact projections of the audited snapshot. From `paper/`:
 
 ```bash
-pdflatex main
-bibtex main
-pdflatex main
-pdflatex main
+for doc in main supplement; do
+  pdflatex "$doc"; bibtex "$doc"; pdflatex "$doc"; pdflatex "$doc"
+done
 ```
 
-The artifact is released for review and reproducibility. It contains no author names, affiliations, local filesystem paths, server addresses, credentials, or Git history from the development repository.
+## Citation
+
+```bibtex
+@inproceedings{nguyen2027englishonly,
+  author    = {Nguyen, Long S. T.},
+  title     = {English-Only Adaptation Splits Monolingual and Cross-Lingual Retrieval: Task-Axis Dissociation and Retention Trade-offs},
+  booktitle = {Proceedings of the Twentieth ACM International Conference on Web Search and Data Mining (WSDM '27)},
+  year      = {2027},
+  address   = {Hong Kong, China},
+  publisher = {ACM},
+  doi       = {10.1145/3862322.3863662}
+}
+```
+
+## License
+
+Code is released under the MIT License. The paper is published by ACM under a Creative Commons Attribution 4.0 International License; the bundled ACM LaTeX class and bibliography style keep their upstream terms (see `paper/LICENSE`).

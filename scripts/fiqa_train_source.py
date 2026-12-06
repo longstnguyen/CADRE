@@ -24,6 +24,8 @@ from cadre import DenseRetriever
 from cadre.data import DATASET_REVISIONS, load_miracl_corpus
 from cadre.flores import FLORES_REVISION, load_flores
 from cadre.losses import language_correlation_loss
+from cadre.model import last_token_pool, mean_pool
+
 from fiqa_prepare_source import SOURCE_SPECS
 
 
@@ -43,6 +45,62 @@ def file_sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+PRESERVE_LOSSES = ("cosine", "relative_l2", "relational")
+
+
+def pooled_unnormalized(model: DenseRetriever, input_ids, attention_mask) -> torch.Tensor:
+    """Pooled embedding before the deployed L2 normalization."""
+    hidden = model.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+    if model.pooling == "cls":
+        return hidden[:, 0]
+    if model.pooling == "last_token":
+        return last_token_pool(hidden, attention_mask)
+    return mean_pool(hidden, attention_mask)
+
+
+def retention_loss(
+    model: DenseRetriever, teacher: DenseRetriever, input_ids, attention_mask,
+    kind: str,
+) -> torch.Tensor:
+    """Document-function retention against the frozen initial encoder.
+
+    ``cosine`` is CADRE.  ``relative_l2`` is magnitude-aware feature
+    distillation on the pre-normalization pooled embedding; for unchanged norms
+    ||s-t||^2/||t||^2 = 2(1-cos), so weight lambda/2 matches CADRE's directional
+    penalty and only adds a norm-change penalty.  ``relational`` distils the
+    teacher's anchor-anchor similarity distribution (temperature 0.02, the
+    source-loss temperature) and constrains relative geometry, not positions.
+    """
+    if kind == "cosine":
+        student = model(input_ids, attention_mask)
+        with torch.no_grad():
+            frozen = teacher(input_ids, attention_mask)
+        return (1 - F.cosine_similarity(student, frozen, dim=-1)).mean()
+    if kind == "relative_l2":
+        student = pooled_unnormalized(model, input_ids, attention_mask).float()
+        with torch.no_grad():
+            frozen = pooled_unnormalized(teacher, input_ids, attention_mask).float()
+        return (
+            (student - frozen).pow(2).sum(dim=-1) / frozen.pow(2).sum(dim=-1).clamp_min(1e-12)
+        ).mean()
+    if kind == "relational":
+        student = model(input_ids, attention_mask).float()
+        with torch.no_grad():
+            frozen = teacher(input_ids, attention_mask).float()
+        if student.shape[0] < 2:
+            raise ValueError("relational retention requires at least two anchors")
+        diagonal = torch.eye(student.shape[0], device=student.device, dtype=torch.bool)
+        student_logits = (student @ student.T / 0.02).masked_fill(diagonal, float("-inf"))
+        frozen_logits = (frozen @ frozen.T / 0.02).masked_fill(diagonal, float("-inf"))
+        frozen_prob = frozen_logits.softmax(dim=-1)
+        student_logp = student_logits.log_softmax(dim=-1)
+        frozen_logp = frozen_logits.log_softmax(dim=-1)
+        # Off-diagonal KL(teacher || student); masked entries contribute zero.
+        terms = frozen_prob * (frozen_logp - student_logp)
+        return terms.masked_fill(diagonal, 0.0).sum(dim=-1).mean()
+    raise ValueError(f"unknown retention loss: {kind}")
+
+
 def partition_preservation_roles(
     texts: list[str], preserve_roles: str,
 ) -> list[tuple[bool, list[str]]]:
@@ -56,6 +114,10 @@ def partition_preservation_roles(
         return [(False, texts)]
     if preserve_roles == "query":
         return [(True, texts)]
+    if preserve_roles == "both_full":
+        # Each role keeps the full auxiliary budget (and, in the caller, the
+        # full weight): an additional query budget, not a split of one.
+        return [(False, texts), (True, texts)]
     if preserve_roles == "both":
         if len(texts) < 2:
             raise ValueError("both-role preservation requires at least two anchors")
@@ -78,13 +140,14 @@ def main() -> None:
     ap.add_argument("--preserve", type=float, default=0.0)
     ap.add_argument(
         "--preserve_roles",
-        choices=("document", "query", "both"),
+        choices=("document", "query", "both", "both_full"),
         default="document",
     )
+    ap.add_argument("--preserve_loss", choices=PRESERVE_LOSSES, default="cosine")
     ap.add_argument("--anchor_cap", type=int, default=1000)
     ap.add_argument(
         "--anchor_kind",
-        choices=("miracl_target", "miracl_english", "flores_target", "flores_english"),
+        choices=("miracl_target", "miracl_english", "miracl_all18", "flores_target", "flores_english"),
         default="miracl_target",
     )
     ap.add_argument("--l2sp", type=float, default=0.0)
@@ -93,6 +156,10 @@ def main() -> None:
     ap.add_argument("--mkd", type=float, default=0.0)
     ap.add_argument("--lancer", type=float, default=0.0)
     ap.add_argument("--concept_batch_size", type=int, default=256)
+    ap.add_argument(
+        "--combine_lora_retention", action="store_true",
+        help="allow --lora together with --preserve (camera-ready composability test)",
+    )
     ap.add_argument("--gradient_checkpointing", action="store_true")
     ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
@@ -109,10 +176,17 @@ def main() -> None:
         args.preserve, args.l2sp, args.lora, args.freeze_layers, args.mkd,
         args.lancer,
     ))
-    if enabled > 1:
+    combined = bool(args.combine_lora_retention and args.lora and args.preserve)
+    if args.combine_lora_retention and not combined:
+        raise ValueError("--combine_lora_retention requires both --lora and --preserve")
+    if enabled > 1 and not (combined and enabled == 2):
         raise ValueError("run one comparator at a time; method combinations are not fair baselines")
     if args.preserve_roles != "document" and not args.preserve:
         raise ValueError("query/both preservation roles require --preserve")
+    if args.preserve_loss != "cosine" and (
+        not args.preserve or args.preserve_roles != "document"
+    ):
+        raise ValueError("non-cosine retention losses require --preserve and the document role")
     if args.preserve_roles == "both" and args.batch_size < 2:
         raise ValueError("both-role preservation requires batch_size >= 2")
     if args.lancer and args.concept_batch_size % 16:
@@ -203,6 +277,17 @@ def main() -> None:
                 )
             anchor_languages = ",".join(target_languages)
             anchor_dataset_revision = DATASET_REVISIONS["miracl/miracl-corpus"]
+        elif args.anchor_kind == "miracl_all18":
+            all_languages = (
+                "ar", "bn", "de", "en", "es", "fa", "fi", "fr", "hi",
+                "id", "ja", "ko", "ru", "sw", "te", "th", "yo", "zh",
+            )
+            for lang in all_languages:
+                anchors.extend(
+                    text for _, text in load_miracl_corpus(lang, limit=3000) if text
+                )
+            anchor_languages = ",".join(all_languages)
+            anchor_dataset_revision = DATASET_REVISIONS["miracl/miracl-corpus"]
         elif args.anchor_kind == "miracl_english":
             anchors.extend(
                 text for _, text in load_miracl_corpus("en", limit=3000) if text
@@ -287,13 +372,15 @@ def main() -> None:
                         texts, args.preserve_roles,
                     ):
                         ii, am = tok(model, role_texts, is_query, args.device)
-                        student = model(ii, am)
-                        with torch.no_grad():
-                            frozen = teacher(ii, am)
                         role_losses.append(
-                            (1 - F.cosine_similarity(student, frozen, dim=-1)).mean()
+                            retention_loss(model, teacher, ii, am, args.preserve_loss)
                         )
-                    loss = loss + args.preserve * torch.stack(role_losses).mean()
+                    aggregate = (
+                        torch.stack(role_losses).sum()
+                        if args.preserve_roles == "both_full"
+                        else torch.stack(role_losses).mean()
+                    )
+                    loss = loss + args.preserve * aggregate
                 if theta0 is not None:
                     # L2-SP (Li et al., ICML 2018): regularize parameters to
                     # their pretrained starting point, not to zero.
@@ -374,12 +461,16 @@ def main() -> None:
         preservation_method = {
             "miracl_target": "MRtgt",
             "miracl_english": "MRen",
+            "miracl_all18": "MRall18",
             "flores_target": "FLtgt",
             "flores_english": "FLen",
         }[args.anchor_kind]
         if args.preserve and args.preserve_roles != "document":
             preservation_method = f"{preservation_method}-{args.preserve_roles}"
+        if args.preserve and args.preserve_loss != "cosine":
+            preservation_method = f"{preservation_method}-{args.preserve_loss}"
         method = (
+            f"LoRA+{preservation_method}" if combined else
             preservation_method if args.preserve else
             "L2-SP" if args.l2sp else
             "LoRA" if args.lora else
@@ -408,8 +499,14 @@ def main() -> None:
                 "in_batch_false_negatives_masked": True, "warmup_fraction": 0.1,
                 "scheduler": "linear", "preserve": args.preserve,
                 "preserve_mode": (
-                    f"{args.preserve_roles} feature" if teacher is not None else "none"
+                    (
+                        f"{args.preserve_roles} feature"
+                        if args.preserve_loss == "cosine"
+                        else f"{args.preserve_roles} {args.preserve_loss}"
+                    )
+                    if teacher is not None else "none"
                 ),
+                "preserve_loss": args.preserve_loss if teacher is not None else "none",
                 "preserve_roles": args.preserve_roles if teacher is not None else "none",
                 "anchor_kind": args.anchor_kind if teacher is not None else "none",
                 "anchor_langs": anchor_languages if teacher is not None else "",
@@ -435,6 +532,7 @@ def main() -> None:
                     else None
                 ),
                 "gradient_checkpointing": args.gradient_checkpointing,
+                "combine_lora_retention": combined,
                 "upstream_fidelity": (
                     "formula-faithful public-corpus adaptation; FLORES replaces mC4"
                     if args.lancer else

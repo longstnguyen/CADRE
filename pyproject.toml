@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cadre-retrieval"
 version = "0.1.0"
-description = "Anonymous artifact for auditing English-only multilingual-retriever adaptation and CADRE."
+description = "Auditing English-only multilingual-retriever adaptation, and CADRE (WSDM 2027)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

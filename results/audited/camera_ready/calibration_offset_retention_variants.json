@@ -1,0 +1,90 @@
+{
+  "classification": "post-acceptance post-target probe of retention variants",
+  "full_ft_best_delta": -0.07,
+  "arms": {
+    "mrtgt": {
+      "all_gain_at_zero": 0.040365866310268395,
+      "all_gain_after_restoring_top1": 0.026846444599986363,
+      "share_of_gain_removed": 0.33492212470720384,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.008063771376013471,
+        "hierarchical_ci95": [
+          0.00716954371487964,
+          0.008938207154259522
+        ]
+      }
+    },
+    "lam2": {
+      "all_gain_at_zero": 0.0459110138307241,
+      "all_gain_after_restoring_top1": 0.026048587285634917,
+      "share_of_gain_removed": 0.43262879400404475,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.004344188522296155,
+        "hierarchical_ci95": [
+          0.003741677125537966,
+          0.004927513114033905
+        ]
+      }
+    },
+    "lam4": {
+      "all_gain_at_zero": 0.04297538566490422,
+      "all_gain_after_restoring_top1": 0.02687633459659855,
+      "share_of_gain_removed": 0.3746109736823824,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.006181511297267464,
+        "hierarchical_ci95": [
+          0.005379854061405404,
+          0.0069939894951231
+        ]
+      }
+    },
+    "lam16": {
+      "all_gain_at_zero": 0.03798342879387073,
+      "all_gain_after_restoring_top1": 0.02649633590171374,
+      "share_of_gain_removed": 0.3024238005077263,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.009389185336769029,
+        "hierarchical_ci95": [
+          0.00837308425867241,
+          0.010391581733521041
+        ]
+      }
+    },
+    "lam32": {
+      "all_gain_at_zero": 0.03613633236152708,
+      "all_gain_after_restoring_top1": 0.023773544554121284,
+      "share_of_gain_removed": 0.3421151788101209,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.010519218461186692,
+        "hierarchical_ci95": [
+          0.009319747222294701,
+          0.011693953938535395
+        ]
+      }
+    },
+    "rl2": {
+      "all_gain_at_zero": 0.039820706710194276,
+      "all_gain_after_restoring_top1": 0.024972142788485585,
+      "share_of_gain_removed": 0.3728854947194443,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.006811575047324772,
+        "hierarchical_ci95": [
+          0.005770438925331381,
+          0.007810160938329069
+        ]
+      }
+    },
+    "rkd": {
+      "all_gain_at_zero": 0.02615682656847479,
+      "all_gain_after_restoring_top1": 0.016528959089123274,
+      "share_of_gain_removed": 0.3680823992217539,
+      "minus_full_ft_at_full_ft_best_offset": {
+        "estimate": 0.003773503827864576,
+        "hierarchical_ci95": [
+          0.0024174448918204633,
+          0.005095343656481734
+        ]
+      }
+    }
+  }
+}

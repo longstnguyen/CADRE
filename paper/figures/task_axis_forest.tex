@@ -33,6 +33,8 @@
 \fill[seriesone] (-0.01304204,0.13) circle (1.25pt);
 \draw[seriestwo,line width=.55pt] (-0.00471575,-0.13) -- (0.01533835,-0.13);
 \fill[seriestwo] (0.00537610,-0.13) rectangle ++(0.0015,0.13);
-\fill[seriesone] (-0.033,6.45) circle (1.25pt); \node[anchor=west,font=\footnotesize,color=inksecondary] at (-0.031,6.45) {Full FT $-$ pretrained};
-\fill[seriestwo] (-0.0335,5.79) rectangle ++(0.0015,0.13); \node[anchor=west,font=\footnotesize,color=inksecondary] at (-0.031,5.85) {CADRE $-$ full FT};
+\fill[seriesone] (-0.033,6.1) circle (1.25pt);
+\node[anchor=west,font=\footnotesize,color=inksecondary] (legone) at (-0.031,6.25) {Full FT $-$ pretrained};
+\fill[seriestwo] ([xshift=17pt,yshift=-0.85pt]legone.east) rectangle ++(1.9pt,1.7pt);
+\node[anchor=west,font=\footnotesize,color=inksecondary] at ([xshift=18.9pt]legone.east) {CADRE $-$ full FT};
 \end{tikzpicture}
